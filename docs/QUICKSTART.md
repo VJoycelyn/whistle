@@ -16,7 +16,7 @@ Open <http://localhost:8000>.
 A mock Flagsmith API starts on port 8010 serving five experiments with realistic traffic that keeps moving (one simulated hour per real minute). You should see:
 
 - `checkout_button` — **ready to ship**, 100% chance to be best, +26% lift, guardrails clean
-- `pricing_page` — **SRM**, 38/62 split, p ≈ 3e-265, and Whistle refuses to ship it
+- `pricing_page` — **SRM**, 38/62 split, p ≈ 2e-288, and Whistle refuses to ship it
 - `search_ranking` — **guardrail breach**, latency 87% over budget, auto-paused
 - `onboarding_email` — **collecting**, 270 of 2,000 exposures, ~1,000h to a decision
 - `legacy_banner` — **shipped**, results frozen

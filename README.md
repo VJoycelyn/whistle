@@ -47,7 +47,7 @@ Open <http://localhost:8000>. You get a mock Flagsmith instance serving five exp
 | Experiment | What it demonstrates |
 | --- | --- |
 | `checkout_button` | A conclusive winner, ready to ship, waiting on a human |
-| `pricing_page` | A bucketing bug — 38/62 split, p ≈ 3e-265. **Do not trust these results** |
+| `pricing_page` | A bucketing bug — 38/62 split, p ≈ 2e-288. **Do not trust these results** |
 | `search_ranking` | A guardrail breach on latency: auto-paused, human paged |
 | `onboarding_email` | Still collecting; Whistle estimates hours to a decision |
 | `legacy_banner` | Already shipped; results frozen |
