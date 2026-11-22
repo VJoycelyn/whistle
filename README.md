@@ -1,0 +1,206 @@
+# Whistle
+
+**The experiment referee for self-hosted Flagsmith.**
+
+Flagsmith tells you which variation is ahead. Whistle tells you whether you're allowed to believe it — and then ships the winner for you.
+
+![Whistle dashboard](docs/screenshots/dashboard.png)
+
+---
+
+## The problem
+
+A/B testing has a quiet failure mode: the maths is right, the data is wrong.
+
+You launch a variant, watch the win probability climb, and roll it out. Then the metric doesn't move. Somewhere in the run, one of these happened:
+
+- **The split broke.** A bucketing bug sent 62% of traffic to the treatment instead of 50%. Every confidence interval after that is fiction, but the dashboard still shows a 99% winner.
+- **A guardrail was ignored.** Checkout completion went up 12% — and so did payment errors. The primary metric was never the whole story.
+- **Someone peeked.** The experiment was called early because it looked good on Tuesday, which is exactly when false positives look best.
+- **Nobody shipped it.** The experiment reached 99% confidence, sat there for three weeks, and quietly decayed into a permanently-running flag.
+
+Whistle is a self-hosted service that sits next to your Flagsmith instance and does the boring, disciplined parts: it checks that the traffic split is real, watches guardrail metrics, estimates how long a decision will take, and rolls the winner out to 100% on the same flag — with a human gate and an audit trail.
+
+```
+Flagsmith  →  your app  →  exposures + conversions
+     ↑                              │
+     │                              ▼
+  Whistle  ←──  Flagsmith Management API (results, exposures, flags)
+     │
+     └──  verdict: collecting · healthy · at risk · SRM · guardrail breach · ready to ship
+```
+
+![Architecture](docs/screenshots/architecture.png)
+
+## Try it in one command
+
+No Flagsmith install, no keys, no Docker:
+
+```bash
+git clone https://github.com/<you>/whistle && cd whistle
+python3 -m venv .venv && ./.venv/bin/pip install -e ".[dev]"
+./.venv/bin/whistle demo
+```
+
+Open <http://localhost:8000>. You get a mock Flagsmith instance serving five experiments in different states, with simulated traffic that keeps moving:
+
+| Experiment | What it demonstrates |
+| --- | --- |
+| `checkout_button` | A conclusive winner, ready to ship, waiting on a human |
+| `pricing_page` | A bucketing bug — 38/62 split, p ≈ 3e-265. **Do not trust these results** |
+| `search_ranking` | A guardrail breach on latency: auto-paused, human paged |
+| `onboarding_email` | Still collecting; Whistle estimates hours to a decision |
+| `legacy_banner` | Already shipped; results frozen |
+
+The mock exists so you can evaluate the referee without deploying anything. Everything it serves is shaped like the real Flagsmith API, and the same code paths run against a real instance.
+
+## Self-hosted, with a real experiment
+
+```bash
+cp .env.example .env          # paste your environment key + master API key
+docker compose up -d --build
+```
+
+That brings up **Flagsmith** (with Experimentation enabled), Postgres, **Whistle**, and a small **demo storefront** that runs a genuine experiment on a PayPal button:
+
+| Service | URL | What it is |
+| --- | --- | --- |
+| Flagsmith | <http://localhost:8000> | Create a project + environment, then the `checkout_button` multivariate flag |
+| Whistle | <http://localhost:8080> | The referee |
+| Shop | <http://localhost:3000> | Records real exposures and conversions; `/simulate?n=400` generates traffic |
+
+Then, with the flag, metric and experiment created (see [docs/QUICKSTART.md](docs/QUICKSTART.md) or let `whistle bootstrap` do it):
+
+```bash
+whistle doctor                 # is the API reachable? is a warehouse connected?
+whistle status                 # current verdict for every experiment
+whistle watch --interval 30    # follow verdict changes live
+whistle ship 7                 # end the experiment, roll the winner out to 100%
+```
+
+## What it actually checks
+
+Every poll, per experiment:
+
+**1. Sample ratio mismatch.** A chi-square goodness-of-fit test against the configured variation split. Below the threshold (`0.001` by default), the verdict is `srm` and Whistle refuses to ship, because the results are not trustworthy regardless of how good they look. This is the check that catches bucketing bugs, bot traffic and broken rollouts.
+
+**2. The winner, with an interval.** A beta-binomial comparison against control with a Jeffreys prior: credible intervals per variation, a win probability per variation, and relative lift. Whistle computes these itself rather than trusting a single number from the API, so the dashboard can always explain *why* a variation is ahead.
+
+**3. Enough data to decide.** Required sample size from your baseline rate and the smallest lift worth detecting, plus an estimate of hours remaining at the current enrolment rate. An experiment with 300 users is not "99% likely to win"; it is `collecting`.
+
+**4. Guardrails.** Secondary metrics — errors, latency, refunds — compared against control. A breach pauses the experiment through the Flagsmith API and alerts a human. Guardrail samples can be pushed from CI or your APM:
+
+```bash
+whistle guardrail 104 --metric search_slow --variant model-v2 --successes 1540 --trials 10000
+curl -X POST localhost:8000/api/guardrails -d '{"experiment_id":104,"metric":"search_slow","variant":"control","successes":820,"trials":10000}'
+```
+
+**5. The rollout.** When the verdict is `ready_to_ship`, Whistle ends the experiment and patches the flag so the winning variation gets 100% allocation and the losers get 0% — the same flag, so history is preserved. With `require_manual_approval: true` (the default) this waits for a click; with `auto_ship: true` on a policy it happens automatically and is recorded as `actor: auto`.
+
+![Experiment detail](docs/screenshots/experiment-detail.png)
+
+## Verdicts
+
+| Verdict | Meaning | What Whistle does |
+| --- | --- | --- |
+| `collecting` | Not enough exposures or conversions to judge | Reports time to a decision |
+| `healthy` | Running, balanced, no winner yet | Nothing |
+| `at_risk` | Control is winning, or a guardrail is close to its budget | Flags it for review |
+| `srm` | Traffic did not split as configured | Alerts; optional auto-pause; refuses to ship |
+| `guardrail_breach` | A guardrail metric went past its budget | Alerts and pauses (configurable) |
+| `ready_to_ship` | Conclusive winner, guardrails clean, sample reached | Requests approval or ships |
+| `inconclusive` | Ran past its maximum runtime with no winner | Recommends stopping |
+| `paused` / `shipped` / `stopped` | Reflecting Flagsmith's own state | — |
+
+## Configuration
+
+Copy [`whistle.yaml.example`](whistle.yaml.example) to `whistle.yaml`. Everything is optional; the defaults are deliberately conservative.
+
+```yaml
+flagsmith:
+  api_url: ${FLAGSMITH_API_URL:-http://localhost:8000/api/v1/}
+  environment_key: ${FLAGSMITH_ENVIRONMENT_KEY}
+  api_key: ${FLAGSMITH_API_KEY}
+
+referee:
+  min_exposures_per_variant: 200
+  srm_p_threshold: 0.001
+  ship_chance_to_win: 0.95
+  require_manual_approval: true
+  auto_pause_on_guardrail_breach: true
+
+experiments:
+  checkout_button:
+    control: control
+    weights: { control: 50, show-paypal: 50 }
+    guardrails:
+      - metric: checkout_error
+        max_relative_increase: 0.10
+```
+
+Environment variables override the file, so containers need no config mount: `FLAGSMITH_API_URL`, `FLAGSMITH_ENVIRONMENT_KEY`, `FLAGSMITH_API_KEY`, `WHISTLE_DB`, `WHISTLE_POLL_SECONDS`, `WHISTLE_REQUIRE_APPROVAL`, `WHISTLE_SLACK_WEBHOOK`, `WHISTLE_TOKEN` (require a token on mutating endpoints).
+
+## HTTP API
+
+Whistle is a service, not just a dashboard:
+
+```http
+GET  /api/experiments                  # latest verdict per experiment
+GET  /api/experiments/{id}             # detail + history + decisions
+POST /api/experiments/{id}/refresh     # recompute results in Flagsmith, re-judge
+POST /api/experiments/{id}/actions/ship
+POST /api/experiments/{id}/actions/pause
+POST /api/experiments/{id}/actions/rollback
+GET  /api/approvals                    # pending human gates
+POST /api/approvals/{id}/approve
+POST /api/guardrails                   # push a guardrail sample
+GET  /api/audit                        # every action, who and why
+```
+
+Guard with `WHISTLE_TOKEN` and put it behind your VPN or SSO proxy. Whistle only needs a Flagsmith **Management API** key, and only uses documented endpoints.
+
+## CLI
+
+```
+whistle demo                      # offline demo (mock Flagsmith + dashboard)
+whistle serve                     # dashboard + API against a real instance
+whistle status [--json]           # latest verdicts
+whistle sync [--refresh]          # poll once, store snapshots
+whistle watch --interval 30       # follow verdict changes
+whistle ship <id> [--force]       # end + roll out the winner
+whistle pause <id>
+whistle guardrail <id> --metric ... --variant ... --successes ... --trials ...
+whistle bootstrap --file exp.yaml # create flag, metric and experiment from a spec
+whistle doctor                    # check API, keys and warehouse connection
+whistle prune --days 30           # trim local snapshot history
+```
+
+`whistle ship` refuses unless the referee called it ready. `--force` exists, is loud, and is recorded in the audit log.
+
+## How it's built
+
+- **Python 3.10+**, FastAPI, SQLite, no build step for the frontend (hand-written HTML/CSS/JS).
+- **Statistics in the standard library** — chi-square survival function, inverse normal, beta-binomial sampling — so the tool has no scientific Python dependency and the maths is testable in isolation.
+- **51 tests**, including the exact payload shapes Flagsmith documents (`tests/test_client.py` pins them with `httpx.MockTransport`).
+- **Fail-soft**: a Flagsmith outage, a rate-limited refresh or a missing guardrail never takes the service down; the last good snapshot stays visible with a `stale` marker.
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the data flow and the reasoning behind each check.
+
+## Honest limitations
+
+- Experimentation is in beta at Flagsmith; result and exposure payload shapes may drift. Parsing is deliberately defensive, and unknown shapes degrade to `collecting` rather than guessing.
+- Whistle polls. It is not a real-time stream processor, and it should not be your only alerting path for revenue-critical metrics.
+- The SQLite store is single-node by design. Run one Whistle per environment; that is the intended deployment.
+- Guardrail metrics are pushed, not pulled, because Flagsmith's metric API is primary-metric oriented.
+
+## Hackathon
+
+Built for [Toggle Wars: The Flagsmith Experimentation Hackathon](https://www.wemakedevs.org/hackathons/flagsmith) (26–29 November 2026), **Track 03 — Build on Open Source Flagsmith**. Whistle is designed to be reused: MIT licensed, `docker compose up` on your own Flagsmith, no proprietary pieces.
+
+- [Submission pack](docs/SUBMISSION.md)
+- [Demo video script](docs/DEMO_SCRIPT.md)
+- [Quickstart for judges](docs/QUICKSTART.md)
+
+## License
+
+MIT © Venetta Smithen

@@ -1,0 +1,54 @@
+direction: right
+
+app: "Your app\n(Flagsmith SDK, events on)" {
+  style.fill: "#101a2b"
+  style.stroke: "#2b3d56"
+  style.font-color: "#e8eef8"
+  exposure: "getExperimentFlag()\nrecords exposure"
+  conversion: "trackEvent()\nrecords conversion"
+}
+
+flagsmith: "Self-hosted Flagsmith" {
+  style.fill: "#101a2b"
+  style.stroke: "#2b3d56"
+  style.font-color: "#e8eef8"
+  flags: "Flags + variations"
+  results: "Experiments API\nresults / exposures"
+  warehouse: "Warehouse\n(events)"
+}
+
+whistle: "Whistle" {
+  style.fill: "#0d1524"
+  style.stroke: "#f5a524"
+  style.font-color: "#e8eef8"
+  monitor: "Monitor\nchi-square SRM, Bayesian\nwin probability, sample size"
+  policy: "Policy\nthresholds, guardrails,\napproval gate"
+  actions: "Actions\npause · end · roll out winner"
+  store: "SQLite\nsnapshots · decisions ·\napprovals · alerts"
+  dash: "Dashboard + HTTP API"
+}
+
+slack: "Slack / webhook" {
+  style.fill: "#101a2b"
+  style.stroke: "#2b3d56"
+  style.font-color: "#8ba0bd"
+}
+
+human: "Human\napproves the rollout" {
+  style.fill: "#101a2b"
+  style.stroke: "#34d399"
+  style.font-color: "#e8eef8"
+}
+
+app.flags -> flagsmith.flags: "evaluate"
+app.exposure -> flagsmith.warehouse: "exposure events"
+app.conversion -> flagsmith.warehouse: "conversion events"
+flagsmith.results -> whistle.monitor: "poll (read-only)"
+whistle.monitor -> whistle.policy: "verdict"
+whistle.policy -> whistle.store: "snapshot"
+whistle.store -> whistle.dash: "serve"
+whistle.dash -> human: "ready to ship?"
+human -> whistle.actions: "approve"
+whistle.actions -> flagsmith.flags: "PATCH feature state\n(winner → 100%)"
+whistle.policy -> slack: "SRM / guardrail alert"
+whistle.actions -> flagsmith.results: "pause · complete experiment"

@@ -1,0 +1,35 @@
+%%{init: {'theme':'dark','themeVariables':{'fontFamily':'Inter, system-ui, sans-serif','fontSize':'16px','primaryColor':'#101a2b','primaryTextColor':'#e8eef8','primaryBorderColor':'#2b3d56','lineColor':'#6b82a3','clusterBkg':'#0b1220','clusterBorder':'#24344b'}}}%%
+flowchart LR
+  APP["Your app<br/><small>Flagsmith SDK, events on</small>"]
+  FS[("Self-hosted Flagsmith<br/><small>flags · experiments · warehouse</small>")]
+
+  subgraph W["Whistle — one poll loop"]
+    direction TB
+    M["1 · Monitor<br/><small>SRM · Bayesian win probability · sample size</small>"]
+    P["2 · Policy<br/><small>thresholds · guardrails · approval gate</small>"]
+    S[("3 · Store<br/><small>snapshots · decisions · audit</small>")]
+    M --> P --> S
+  end
+
+  D["Dashboard + HTTP API"]
+  H{"Human<br/>approves?"}
+  A["4 · Roll out the winner<br/><small>end experiment · winner → 100%</small>"]
+  AL["Slack / webhook alert"]
+
+  APP -- "exposure + conversion events" --> FS
+  FS -- "results + exposures<br/>(read-only, every poll)" --> M
+  S --> D
+  D --> H
+  H -- "yes" --> A
+  H -. "SRM or guardrail breach" .-> AL
+  A -- "PATCH feature state" --> FS
+  A -. "pause / complete" .-> FS
+
+  classDef box fill:#101a2b,stroke:#2b3d56,color:#e8eef8
+  classDef hot fill:#14202f,stroke:#f5a524,color:#ffd79a
+  classDef good fill:#0f1f1a,stroke:#34d399,color:#a7f3d0
+  classDef alert fill:#231318,stroke:#fb7185,color:#ffc2cb
+  class APP,FS,D box
+  class M,P,S hot
+  class H,A good
+  class AL alert

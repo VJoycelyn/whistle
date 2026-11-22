@@ -1,0 +1,56 @@
+# Whistle policy. Copy to whistle.yaml and edit.
+# Everything here is optional: without a file, Whistle uses safe defaults
+# (200 exposures per variation before judging, 95% chance to win before
+# shipping, a human must approve every rollout).
+
+flagsmith:
+  api_url: ${FLAGSMITH_API_URL:-http://localhost:8000/api/v1/}
+  environment_key: ${FLAGSMITH_ENVIRONMENT_KEY}
+  api_key: ${FLAGSMITH_API_KEY}
+  # Needed only to prune losing variations after a rollout.
+  project_id: 1
+
+referee:
+  poll_seconds: 60
+  refresh_results_seconds: 300
+  min_exposures_per_variant: 200
+  min_conversions_per_variant: 20
+  srm_p_threshold: 0.001          # below this, the split is broken
+  ship_chance_to_win: 0.95
+  require_manual_approval: true   # false = auto-ship when the referee calls it
+  auto_pause_on_srm: false
+  auto_pause_on_guardrail_breach: true
+  max_runtime_hours: 336
+  baseline_rate: 0.05             # used for the sample-size estimate
+  target_relative_mde: 0.10       # smallest lift worth detecting
+  database_path: whistle.sqlite3
+  notifications:
+    slack_webhook: ${WHISTLE_SLACK_WEBHOOK:-}
+    generic_webhook: ""
+
+# Per-experiment overrides, keyed by the Flagsmith flag name.
+experiments:
+  checkout_button:
+    control: control
+    weights:
+      control: 50
+      show-paypal: 50
+    ship_chance_to_win: 0.95
+    baseline_rate: 0.049
+    target_relative_mde: 0.10
+    auto_ship: false
+    guardrails:
+      # Pushed by `whistle guardrail` from CI or your APM: a breach pauses the
+      # experiment and pages a human.
+      - metric: checkout_error
+        max_relative_increase: 0.10
+
+  search_ranking:
+    control: control
+    weights:
+      control: 50
+      model-v2: 50
+    guardrails:
+      - metric: search_slow
+        max_relative_increase: 0.10
+    auto_pause_on_guardrail_breach: true

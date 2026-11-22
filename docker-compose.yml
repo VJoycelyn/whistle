@@ -1,0 +1,108 @@
+# Self-hosted Flagsmith (with Experimentation) + Whistle + a demo storefront.
+#
+#   cp .env.example .env      # then paste your environment key + API key
+#   docker compose up -d
+#
+# Flagsmith  http://localhost:8000   (create a project + environment here first)
+# Whistle    http://localhost:8080   (the referee)
+# Shop       http://localhost:3000   (generates real exposures and conversions)
+
+x-flagsmith-env: &flagsmith-env
+  DATABASE_URL: postgresql://postgres:password@postgres:5432/flagsmith
+  USE_POSTGRES_FOR_ANALYTICS: 'true'
+  ENVIRONMENT: production
+  DJANGO_ALLOWED_HOSTS: '*'
+  FLAGSMITH_DOMAIN: localhost:8000
+  DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-dev-only-change-me}
+  WAREHOUSE_CREDENTIALS_SECRET: ${WAREHOUSE_CREDENTIALS_SECRET:-dev-only-change-me}
+  TASK_RUN_METHOD: TASK_PROCESSOR
+  PROMETHEUS_ENABLED: 'true'
+  # Experimentation on, storing SDK events in the Flagsmith database.
+  # For production, connect a dedicated warehouse instead.
+  EXPERIMENTATION_ENABLED: 'true'
+
+volumes:
+  pgdata:
+  whistledata:
+
+services:
+  postgres:
+    image: postgres:15.5-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: flagsmith
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -d flagsmith -U postgres']
+      interval: 2s
+      timeout: 2s
+      retries: 20
+      start_period: 20s
+
+  migrate-db:
+    image: docker.flagsmith.com/flagsmith/flagsmith:latest
+    command: ['migrate']
+    environment:
+      <<: *flagsmith-env
+    healthcheck:
+      disable: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  flagsmith:
+    image: docker.flagsmith.com/flagsmith/flagsmith:latest
+    restart: unless-stopped
+    command: ['serve']
+    environment:
+      <<: *flagsmith-env
+    ports:
+      - '8000:8000'
+    depends_on:
+      migrate-db:
+        condition: service_completed_successfully
+
+  flagsmith-task-processor:
+    image: docker.flagsmith.com/flagsmith/flagsmith:latest
+    restart: unless-stopped
+    command: ['run-task-processor']
+    environment:
+      <<: *flagsmith-env
+    depends_on:
+      migrate-db:
+        condition: service_completed_successfully
+
+  whistle:
+    build: .
+    restart: unless-stopped
+    environment:
+      FLAGSMITH_API_URL: http://flagsmith:8000/api/v1/
+      FLAGSMITH_ENVIRONMENT_KEY: ${FLAGSMITH_ENVIRONMENT_KEY:-}
+      FLAGSMITH_API_KEY: ${FLAGSMITH_API_KEY:-}
+      WHISTLE_DB: /data/whistle.sqlite3
+      WHISTLE_POLL_SECONDS: ${WHISTLE_POLL_SECONDS:-60}
+      WHISTLE_REQUIRE_APPROVAL: ${WHISTLE_REQUIRE_APPROVAL:-true}
+      WHISTLE_SLACK_WEBHOOK: ${WHISTLE_SLACK_WEBHOOK:-}
+    ports:
+      - '8080:8000'
+    volumes:
+      - whistledata:/data
+      - ./whistle.yaml:/app/whistle.yaml:ro
+    depends_on:
+      - flagsmith
+
+  shop:
+    build: .
+    restart: unless-stopped
+    command: ['uvicorn', 'demo.shop.app:app', '--host', '0.0.0.0', '--port', '3000']
+    environment:
+      FLAGSMITH_API_URL: http://flagsmith:8000/api/v1/
+      FLAGSMITH_EVENTS_URL: http://flagsmith:8000/api/
+      FLAGSMITH_ENVIRONMENT_KEY: ${FLAGSMITH_ENVIRONMENT_KEY:-}
+      SHOP_FLAG: ${SHOP_FLAG:-checkout_button}
+    ports:
+      - '3000:3000'
+    depends_on:
+      - flagsmith

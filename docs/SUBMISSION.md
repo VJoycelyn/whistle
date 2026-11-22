@@ -1,0 +1,59 @@
+# Submission pack
+
+Copy-paste material for the Toggle Wars submission form.
+
+## Basics
+
+- **Project name:** Whistle
+- **Tagline:** The experiment referee for self-hosted Flagsmith.
+- **Track:** 03 — Build on Open Source Flagsmith (PS5 + GTA 6 bundle)
+- **Repo:** https://github.com/&lt;you&gt;/whistle
+- **Demo video:** &lt;link&gt; (script in [DEMO_SCRIPT.md](DEMO_SCRIPT.md))
+- **Live demo:** `whistle demo` — runs offline, no keys, no Docker
+- **License:** MIT
+
+## Short description (50 words)
+
+Whistle is a self-hosted referee for Flagsmith experiments. It polls your instance, catches sample ratio mismatches and guardrail breaches, estimates time to a decision, and rolls the winning variation out to 100% on the same flag — with a human gate, an audit trail, and one-command Docker deployment.
+
+## Long description (200 words)
+
+Most A/B tests don't fail on the statistics, they fail on the data. A bucketing bug sends 62% of traffic to the treatment, a payment-error guardrail goes unread, and a 99% "winner" ships on top of numbers that were never valid.
+
+Whistle sits next to a self-hosted Flagsmith instance and does the disciplined parts of experimentation:
+
+- **Integrity:** a chi-square test of the observed split against the configured one. Below p = 0.001 the verdict is `srm` and the tool refuses to ship, however good the lift looks.
+- **Confidence:** beta-binomial win probability and credible intervals computed locally, plus the required sample size for your baseline rate and target lift, and an estimate of hours to a decision.
+- **Guardrails:** error, latency and revenue metrics compared against control; a breach pauses the experiment through the Flagsmith API and pages a human.
+- **Rollout:** when the verdict is `ready_to_ship`, Whistle ends the experiment and patches the flag so the winner has 100% allocation and the losers 0% — same flag, preserved history, every action audited.
+
+It ships as a Docker Compose stack with Flagsmith, Postgres and a demo storefront that runs a genuine experiment, plus a `whistle demo` mode that runs entirely offline with a mock Flagsmith for evaluation. Python, FastAPI, SQLite, 51 tests, MIT.
+
+## Scorecard mapping
+
+| Criterion | How Whistle answers it |
+| --- | --- |
+| **Use of Flagsmith** | Flagsmith is the system of record, not a decoration. Whistle reads experiments, results and exposures from the Management API, and writes back through documented endpoints: pause, complete, and a feature-state patch that performs the rollout. Remove Flagsmith and there is no product. |
+| **Impact** | Every team running experiments self-hosted has this problem: they cannot tell a real winner from a broken split, and the rollout is a manual, undocumented step. Whistle makes the integrity check automatic and the rollout auditable. It is a tool a platform team would put in their stack on day one. |
+| **Creativity** | The category is crowded with dashboards that display the numbers you already have. Whistle's contribution is a *referee*: an explicit, opinionated verdict that can say "do not trust this", with the authority to pause traffic and the discipline to stop and ask a human before shipping. |
+| **Demo video** | Built around three verdicts on one screen — a broken split, a guardrail breach, and a genuine winner being shipped — so the problem, the product and the Flagsmith integration are all visible without narration. |
+| **Track 03 specifics** | Self-hosted Flagsmith is the default target (`docker compose up` brings the whole stack including Flagsmith and Postgres). It is a developer tool with a CLI, an HTTP API and webhooks. It is reusable: MIT, no proprietary components, documented policy file, one-command demo, and a mock API for testing integrations without an instance. |
+
+## What to say if a judge asks "is this just a dashboard?"
+
+No — the dashboard is the least interesting part. The product is the decision function: an ordered set of checks that can veto a rollout, an action layer that pauses traffic or ships a winner through the Flagsmith API, and an audit trail that makes both defensible. The dashboard exists because a verdict nobody can see is not a verdict.
+
+## What to say if a judge asks "why not just use Flagsmith's own experiment page?"
+
+Flagsmith's page tells you what the numbers are. It does not tell you whether the split is valid, it does not monitor guardrail metrics, it does not know how many hours remain until a decision is possible, and it does not act. Whistle is complementary: it uses the same API a human would, so it adds discipline without forking anything.
+
+## Repo checklist before submitting
+
+- [ ] `README.md` screenshots load (relative paths under `docs/screenshots/`)
+- [ ] `pytest` green
+- [ ] `whistle demo` works from a clean clone
+- [ ] `.env.example` has no real keys
+- [ ] Demo video is public and under 3 minutes
+- [ ] Repo is public and the license is visible
+- [ ] Starred <https://github.com/Flagsmith/flagsmith> (also the AirPods draw)
+- [ ] Registered on the hackathon page

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  @page { margin: 0; }
+  html, body { margin: 0; padding: 0; background: #080d18; }
+  .stage {
+    position: relative;
+    width: 1600px;
+    height: 560px;
+    background:
+      radial-gradient(800px 380px at 8% -10%, rgba(245,165,36,.10), transparent 60%),
+      radial-gradient(700px 360px at 92% 4%, rgba(96,165,250,.09), transparent 55%),
+      #080d18;
+    font-family: Inter, -apple-system, "Segoe UI", sans-serif;
+    color: #e8eef8;
+    overflow: hidden;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,.028) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,.028) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .title { position: absolute; left: 48px; top: 26px; font-size: 15px; letter-spacing: .16em; text-transform: uppercase; color: #62788f; }
+  .card {
+    box-sizing: border-box;
+    position: absolute;
+    background: linear-gradient(180deg, #111c2d, #0c1523);
+    border: 1px solid #24344b;
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: 0 24px 60px -34px #000;
+  }
+  .card h3 { margin: 0 0 3px; font-size: 15px; font-weight: 620; letter-spacing: -.01em; }
+  .card p { margin: 0; font-size: 11.5px; line-height: 1.45; color: #8ba0bd; }
+  .card .kicker { font-size: 9.5px; letter-spacing: .13em; text-transform: uppercase; color: #62788f; margin-bottom: 6px; }
+  .mono { font-family: "SFMono-Regular", ui-monospace, Menlo, monospace; font-size: 11px; color: #b9c8db; }
+  .chip { display: inline-block; border: 1px solid #2b3d56; border-radius: 6px; padding: 2px 7px; margin: 6px 4px 0 0; font-family: ui-monospace, monospace; font-size: 10.5px; color: #c9d6e6; background: #0e1826; }
+
+  .accent { border-color: #f5a524; box-shadow: 0 0 0 1px rgba(245,165,36,.12), 0 24px 60px -34px #000; }
+  .accent .kicker { color: #f5a524; }
+  .good { border-color: #34d399; }
+  .good .kicker { color: #34d399; }
+  .alert { border-color: #fb7185; }
+  .alert .kicker { color: #fb7185; }
+
+  .step { display: flex; gap: 9px; align-items: flex-start; padding: 7px 0; border-top: 1px solid #182438; }
+  .step:first-of-type { border-top: none; }
+  .num {
+    flex: none; width: 18px; height: 18px; border-radius: 5px; background: rgba(245,165,36,.14);
+    color: #f5a524; font-size: 10.5px; font-weight: 700; display: grid; place-items: center; margin-top: 1px;
+  }
+  .step b { font-size: 12px; font-weight: 600; display: block; }
+  .step span { font-size: 10.5px; color: #8ba0bd; line-height: 1.4; display: block; }
+
+  svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .lbl { font-size: 10.5px; fill: #7d93b0; font-family: Inter, sans-serif; }
+  .lbl-strong { font-size: 10.5px; fill: #c9d6e6; font-family: ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="grid"></div>
+  <div class="title">How Whistle closes the experiment loop</div>
+
+  <svg class="wires" viewBox="0 0 1600 560" preserveAspectRatio="none">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b7292" />
+      </marker>
+      <marker id="arrowGood" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399" />
+      </marker>
+      <marker id="arrowAlert" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#fb7185" />
+      </marker>
+    </defs>
+
+    <line x1="272" y1="145" x2="346" y2="145" stroke="#5b7292" stroke-width="1.6" marker-end="url(#arrow)" />
+    <text class="lbl" x="309" y="136" text-anchor="middle">SDK</text>
+
+    <line x1="602" y1="145" x2="676" y2="145" stroke="#5b7292" stroke-width="1.6" marker-end="url(#arrow)" />
+    <text class="lbl" x="639" y="136" text-anchor="middle">poll</text>
+
+    <line x1="982" y1="145" x2="1056" y2="145" stroke="#5b7292" stroke-width="1.6" marker-end="url(#arrow)" />
+    <text class="lbl" x="1019" y="136" text-anchor="middle">verdict</text>
+
+    <line x1="1212" y1="145" x2="1286" y2="145" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrowGood)" />
+    <text class="lbl" x="1249" y="136" text-anchor="middle">ship</text>
+
+    <path d="M 1430 214 L 1430 492 L 477 492 L 477 216"
+          fill="none" stroke="#34d399" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrowGood)" opacity="0.9" />
+    <rect x="812" y="480" width="264" height="22" fill="#080d18" />
+    <text class="lbl-strong" x="944" y="495" text-anchor="middle" fill="#8ef0c8">PATCH flag · winner → 100%</text>
+
+    <path d="M 832 236 L 832 324" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrowAlert)" />
+    <text class="lbl" x="844" y="284" fill="#ffb3bf">SRM or guardrail breach</text>
+  </svg>
+
+  <!-- Your app -->
+  <div class="card" style="left:40px; top:88px; width:232px;">
+    <div class="kicker">Producer</div>
+    <h3>Your app</h3>
+    <p>Flagsmith SDK with events enabled. Identified users only.</p>
+    <div><span class="chip">getExperimentFlag()</span><span class="chip">trackEvent()</span></div>
+  </div>
+
+  <!-- Flagsmith -->
+  <div class="card" style="left:350px; top:80px; width:252px;">
+    <div class="kicker">Source of truth</div>
+    <h3>Self-hosted Flagsmith</h3>
+    <p>Flags, variations, experiment results and the event warehouse you already run.</p>
+    <div><span class="chip">Experiments API</span><span class="chip">Feature states</span></div>
+  </div>
+
+  <!-- Whistle -->
+  <div class="card accent" style="left:680px; top:56px; width:302px; padding:16px 18px;">
+    <div class="kicker">The referee</div>
+    <h3>Whistle</h3>
+    <div class="step"><div class="num">1</div><div><b>Monitor</b><span>chi-square SRM · Bayesian win probability · required sample size</span></div></div>
+    <div class="step"><div class="num">2</div><div><b>Policy</b><span>ship threshold · guardrail budgets · approval gate</span></div></div>
+    <div class="step"><div class="num">3</div><div><b>Store</b><span>snapshots, decisions, audit trail (SQLite)</span></div></div>
+    <div class="step"><div class="num">4</div><div><b>Dashboard + HTTP API</b><span>verdicts, approvals, CLI, webhooks</span></div></div>
+  </div>
+
+  <!-- Human -->
+  <div class="card good" style="left:1060px; top:92px; width:152px;">
+    <div class="kicker">Gate</div>
+    <h3>Human</h3>
+    <p>Approves the rollout, or overrides it — recorded with a name and a reason.</p>
+  </div>
+
+  <!-- Rollout -->
+  <div class="card" style="left:1290px; top:84px; width:270px;">
+    <div class="kicker">Outcome</div>
+    <h3>Winner shipped</h3>
+    <p>Experiment ended, winning variation at 100%, losers zeroed, on the same flag.</p>
+    <div><span class="chip">same flag</span><span class="chip">auditable</span></div>
+  </div>
+
+  <!-- Alert -->
+  <div class="card alert" style="left:708px; top:328px; width:248px;">
+    <div class="kicker">Guardrail</div>
+    <h3>Pause + page</h3>
+    <p>Slack webhook, and the experiment paused through the API before more traffic lands.</p>
+  </div>
+</div>
+</body>
+</html>
