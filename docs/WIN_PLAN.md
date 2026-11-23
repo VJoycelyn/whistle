@@ -14,6 +14,7 @@ Straight from <https://www.wemakedevs.org/hackathons/flagsmith>:
 - **Track 03 looks for:** self-hosted Flagsmith; integrations and plugins; developer tools; easy for others to reuse.
 - **Every track is judged on:** use of Flagsmith (is it core, do flags/experiments do real work); impact (would a team use it); creativity; demo video (problem, what you built, how Flagsmith fits).
 - **Hard requirement:** "Flagsmith has to be a core part of your project." AI tools are allowed, but "you still need to understand and explain what you built."
+- **Rule 04 (the one that decides how we use this repo):** *"The main coding and design work must begin after the hackathon starts. Ideas, notes, sketches and research beforehand are fine."* The code in this repo is therefore **pre-work and cannot be the submission**. It is the blueprint; the entry is written between 26 and 29 Nov. See [BUILD_PLAN.md](BUILD_PLAN.md)."
 - **AirPods draw:** star <https://github.com/Flagsmith/flagsmith> — separate from the track prizes, so it costs nothing to enter.
 
 Every one of those is checked against this repo in [SUBMISSION.md](SUBMISSION.md).
@@ -41,6 +42,8 @@ Whistle is built for exactly that rubric:
 The other two tracks are worth entering if you have time, but they are different products: Track 01 needs a real app with a real experiment and a story about what you learned; Track 02 needs an agent that operates Flagsmith. Whistle can *support* a Track 01 entry (it referees the experiment) but cannot be one.
 
 ## The four days
+
+The hour-by-hour, rule-compliant version lives in [BUILD_PLAN.md](BUILD_PLAN.md). The summary below is the reasoning behind it.
 
 ### Day 1 — Thursday 26 Nov: make it real against real Flagsmith
 
