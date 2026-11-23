@@ -4,6 +4,20 @@ Toggle Wars runs **26–29 November 2026**. Hacking starts 08:00 IST on the 26th
 
 This document is the execution plan around the code that already exists in this repo.
 
+## The rules, as published (checked 22 Nov 2026)
+
+Straight from <https://www.wemakedevs.org/hackathons/flagsmith>:
+
+- **When:** hacking starts 08:00 IST, 26 Nov 2026; submissions close 20:00 IST, 29 Nov 2026. Online, free, solo or team.
+- **What to submit:** "Send in your repo, README and demo video before this." Three artifacts, no form field for a live URL.
+- **Track 03 prize:** PS5 + GTA 6 bundle. Track description: *"Run Flagsmith yourself and build around it: an integration, a dashboard, a plugin or a starter template."*
+- **Track 03 looks for:** self-hosted Flagsmith; integrations and plugins; developer tools; easy for others to reuse.
+- **Every track is judged on:** use of Flagsmith (is it core, do flags/experiments do real work); impact (would a team use it); creativity; demo video (problem, what you built, how Flagsmith fits).
+- **Hard requirement:** "Flagsmith has to be a core part of your project." AI tools are allowed, but "you still need to understand and explain what you built."
+- **AirPods draw:** star <https://github.com/Flagsmith/flagsmith> — separate from the track prizes, so it costs nothing to enter.
+
+Every one of those is checked against this repo in [SUBMISSION.md](SUBMISSION.md).
+
 ## Read this first: eligibility
 
 Hackathons normally require the project to be built **during** the event window. Whistle as it stands is a complete, working reference implementation built before the window. Before you submit it, do one of these:
