@@ -19,6 +19,8 @@ from .store import Store
 RESET = "\033[0m"
 BOLD = "\033[1m"
 DIM = "\033[2m"
+GOOD = "\033[92m"
+BAD = "\033[91m"
 COLOURS = {
     "ready_to_ship": "\033[92m",
     "healthy": "\033[96m",
@@ -129,6 +131,58 @@ def cmd_sync(args: argparse.Namespace) -> int:
         print(json.dumps(rows, indent=2))
         return 0
     print_table(rows)
+    return 0
+
+
+def cmd_gate(args: argparse.Namespace) -> int:
+    """CI gate: exit non-zero when an experiment must not be trusted.
+
+    This is the command the GitHub Action runs. It polls Flagsmith once (unless
+    --no-sync is passed), then fails the build if any experiment is in one of
+    the verdicts listed in --fail-on.
+    """
+    cfg = load_config(args.config)
+    referee = Referee(cfg)
+    if args.no_sync:
+        rows = referee.experiments()
+    else:
+        rows = referee.sync(refresh_results=args.refresh)
+
+    fail_on = {v.strip() for v in args.fail_on.split(",") if v.strip()}
+    blocking = [row for row in rows if row.get("verdict") in fail_on]
+
+    if args.json:
+        print(json.dumps({
+            "ok": not blocking,
+            "fail_on": sorted(fail_on),
+            "blocking": [
+                {
+                    "experiment_id": row.get("experiment_id"),
+                    "name": row.get("name"),
+                    "feature_name": row.get("feature_name"),
+                    "verdict": row.get("verdict"),
+                    "reasons": row.get("reasons", []),
+                }
+                for row in blocking
+            ],
+            "experiments": rows,
+        }, indent=2))
+        return 0 if not blocking else 1
+
+    print_table(rows)
+    if blocking:
+        print()
+        for row in blocking:
+            print(paint(
+                f"  gate failed: {row.get('name')} ({row.get('feature_name')}) "
+                f"is '{row.get('verdict')}'",
+                BAD,
+            ))
+            for reason in row.get("reasons", []):
+                print(f"    - {reason}")
+        print(paint(f"\n  {len(blocking)} experiment(s) blocked the gate.\n", BAD))
+        return 1
+    print(paint("\n  gate passed: every experiment is safe to trust.\n", GOOD))
     return 0
 
 
@@ -293,6 +347,13 @@ def build_parser() -> argparse.ArgumentParser:
     sync.add_argument("--json", action="store_true")
     sync.set_defaults(func=cmd_sync)
 
+    gate = sub.add_parser("gate", help="CI gate: fail when an experiment must not be trusted")
+    gate.add_argument("--fail-on", default="at_risk,srm,guardrail_breach",
+                      help="comma-separated verdicts that should fail the build")
+    gate.add_argument("--no-sync", action="store_true", help="use the last snapshots instead of polling")
+    gate.add_argument("--refresh", action="store_true", help="ask Flagsmith to recompute results")
+    gate.add_argument("--json", action="store_true")
+    gate.set_defaults(func=cmd_gate)
     watch = sub.add_parser("watch", help="poll continuously and print verdict changes")
     watch.add_argument("--interval", type=int, default=60)
     watch.set_defaults(func=cmd_watch)

@@ -6,6 +6,8 @@ Flagsmith tells you which variation is ahead. Whistle tells you whether you're a
 
 ![Whistle dashboard](docs/screenshots/dashboard.png)
 
+*Demo video: [docs/video/whistle-demo.mp4](docs/video/whistle-demo.mp4) (1:54, narrated).*
+
 ---
 
 ## The problem
@@ -166,6 +168,7 @@ whistle demo                      # offline demo (mock Flagsmith + dashboard)
 whistle serve                     # dashboard + API against a real instance
 whistle status [--json]           # latest verdicts
 whistle sync [--refresh]          # poll once, store snapshots
+whistle gate [--fail-on ...]      # CI gate: exit 1 when a verdict blocks a deploy
 whistle watch --interval 30       # follow verdict changes
 whistle ship <id> [--force]       # end + roll out the winner
 whistle pause <id>
@@ -177,11 +180,30 @@ whistle prune --days 30           # trim local snapshot history
 
 `whistle ship` refuses unless the referee called it ready. `--force` exists, is loud, and is recorded in the audit log.
 
+## Drop it into your pipeline
+
+Whistle is not only a dashboard. The same verdict engine is available as a CLI and as a
+reusable GitHub Action, so a deploy can fail because the experiment behind it is not
+trustworthy:
+
+```yaml
+- uses: your-org/whistle@main
+  with:
+    api-url: ${{ secrets.FLAGSMITH_API_URL }}
+    api-key: ${{ secrets.FLAGSMITH_API_KEY }}
+    environment-key: ${{ secrets.FLAGSMITH_ENVIRONMENT_KEY }}
+    fail-on: at_risk,srm,guardrail_breach
+```
+
+Verdict changes also go out through Slack or any webhook, and guardrail samples can be
+pushed from the job that measures them. See [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md)
+for the action, the webhooks and the JSON API.
+
 ## How it's built
 
 - **Python 3.10+**, FastAPI, SQLite, no build step for the frontend (hand-written HTML/CSS/JS).
 - **Statistics in the standard library** — chi-square survival function, inverse normal, beta-binomial sampling — so the tool has no scientific Python dependency and the maths is testable in isolation.
-- **51 tests**, including the exact payload shapes Flagsmith documents (`tests/test_client.py` pins them with `httpx.MockTransport`).
+- **55 tests**, including the exact payload shapes Flagsmith documents (`tests/test_client.py` pins them with `httpx.MockTransport`).
 - **Fail-soft**: a Flagsmith outage, a rate-limited refresh or a missing guardrail never takes the service down; the last good snapshot stays visible with a `stale` marker.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the data flow and the reasoning behind each check.

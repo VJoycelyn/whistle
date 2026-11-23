@@ -225,4 +225,8 @@ def load_config(path: str | Path | None = None) -> Config:
     )
     if os.environ.get("WHISTLE_SLACK_WEBHOOK"):
         cfg.notifications.slack_webhook = os.environ["WHISTLE_SLACK_WEBHOOK"]
+    if os.environ.get("WHISTLE_WEBHOOK"):
+        cfg.notifications.generic_webhook = os.environ["WHISTLE_WEBHOOK"]
+    if os.environ.get("WHISTLE_PROJECT_ID"):
+        cfg.project_id = int(os.environ["WHISTLE_PROJECT_ID"])
     return cfg

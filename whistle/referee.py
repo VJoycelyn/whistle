@@ -143,6 +143,13 @@ class Referee:
             f"{action} performed by {actor}" + (f": {reason}" if reason else ""),
             delivered=False,
         )
+        # Re-read the experiment straight away so the dashboard shows the new
+        # state (shipped, paused, rolled back) without waiting for the next poll.
+        try:
+            fresh = self._snapshot_for(self.client.get_experiment(experiment_id), False)
+            self.store.save_snapshot(fresh)
+        except Exception as exc:  # never fail an action because of a read-back
+            log.warning("could not refresh snapshot after %s: %s", action, exc)
         return {"status": "done", "action": action, "detail": detail}
 
     def _ship(self, snapshot: dict) -> dict:

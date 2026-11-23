@@ -14,3 +14,7 @@ node_modules/
 screenshots/
 
 !docs/screenshots/
+
+docs/video/clips/
+docs/video/build/
+docs/video/seg*.wav

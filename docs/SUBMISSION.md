@@ -8,7 +8,7 @@ Copy-paste material for the Toggle Wars submission form.
 - **Tagline:** The experiment referee for self-hosted Flagsmith.
 - **Track:** 03 — Build on Open Source Flagsmith (PS5 + GTA 6 bundle)
 - **Repo:** https://github.com/&lt;you&gt;/whistle
-- **Demo video:** &lt;link&gt; (script in [DEMO_SCRIPT.md](DEMO_SCRIPT.md))
+- **Demo video:** &lt;YouTube/Vimeo link&gt; — recorded cut in `docs/video/whistle-demo.mp4` (1:54), script in [DEMO_SCRIPT.md](DEMO_SCRIPT.md)
 - **Live demo:** `whistle demo` — runs offline, no keys, no Docker
 - **License:** MIT
 
@@ -27,7 +27,18 @@ Whistle sits next to a self-hosted Flagsmith instance and does the disciplined p
 - **Guardrails:** error, latency and revenue metrics compared against control; a breach pauses the experiment through the Flagsmith API and pages a human.
 - **Rollout:** when the verdict is `ready_to_ship`, Whistle ends the experiment and patches the flag so the winner has 100% allocation and the losers 0% — same flag, preserved history, every action audited.
 
-It ships as a Docker Compose stack with Flagsmith, Postgres and a demo storefront that runs a genuine experiment, plus a `whistle demo` mode that runs entirely offline with a mock Flagsmith for evaluation. Python, FastAPI, SQLite, 51 tests, MIT.
+It ships as a Docker Compose stack with Flagsmith, Postgres and a demo storefront that runs a genuine experiment, plus a `whistle demo` mode that runs entirely offline with a mock Flagsmith for evaluation. Python, FastAPI, SQLite, 55 tests, MIT.
+
+## Track 03 requirements, checked against the official page
+
+The track description on the hackathon page lists four things. Each one has a concrete artifact in this repo:
+
+| Requirement | Artifact | Where a judge can see it |
+| --- | --- | --- |
+| **Self-hosted Flagsmith** | `docker-compose.yml` runs Flagsmith, Postgres, the task processor, Whistle and a demo shop; `EXPERIMENTATION_ENABLED: 'true'` | `docker compose up -d --build`, then <http://localhost:8000> |
+| **Integrations and plugins** | GitHub Action (`action.yml`), Slack webhook, generic webhook, JSON API, guardrail ingest endpoint | [INTEGRATIONS.md](INTEGRATIONS.md) |
+| **Developer tools** | `whistle` CLI (`gate`, `sync`, `ship`, `pause`, `guardrail`, `bootstrap`, `doctor`), YAML policy file, mock Flagsmith for integration tests | `whistle --help` |
+| **Easy for others to reuse** | MIT license, one-command offline demo, no proprietary pieces, 55 tests, CI on 3.10 and 3.12, docs written for a stranger | `pip install -e . && whistle demo` |
 
 ## Scorecard mapping
 
@@ -36,7 +47,7 @@ It ships as a Docker Compose stack with Flagsmith, Postgres and a demo storefron
 | **Use of Flagsmith** | Flagsmith is the system of record, not a decoration. Whistle reads experiments, results and exposures from the Management API, and writes back through documented endpoints: pause, complete, and a feature-state patch that performs the rollout. Remove Flagsmith and there is no product. |
 | **Impact** | Every team running experiments self-hosted has this problem: they cannot tell a real winner from a broken split, and the rollout is a manual, undocumented step. Whistle makes the integrity check automatic and the rollout auditable. It is a tool a platform team would put in their stack on day one. |
 | **Creativity** | The category is crowded with dashboards that display the numbers you already have. Whistle's contribution is a *referee*: an explicit, opinionated verdict that can say "do not trust this", with the authority to pause traffic and the discipline to stop and ask a human before shipping. |
-| **Demo video** | Built around three verdicts on one screen — a broken split, a guardrail breach, and a genuine winner being shipped — so the problem, the product and the Flagsmith integration are all visible without narration. |
+| **Demo video** | Built around three verdicts on one screen — a broken split, a guardrail breach, and a genuine winner being shipped — so the problem, the product and the Flagsmith integration are all visible without narration. The cut in `docs/video/whistle-demo.mp4` is 1:54, captioned for muted playback, and ends on the rollout landing on the flag. |
 | **Track 03 specifics** | Self-hosted Flagsmith is the default target (`docker compose up` brings the whole stack including Flagsmith and Postgres). It is a developer tool with a CLI, an HTTP API and webhooks. It is reusable: MIT, no proprietary components, documented policy file, one-command demo, and a mock API for testing integrations without an instance. |
 
 ## What to say if a judge asks "is this just a dashboard?"
@@ -57,3 +68,7 @@ Flagsmith's page tells you what the numbers are. It does not tell you whether th
 - [ ] Repo is public and the license is visible
 - [ ] Starred <https://github.com/Flagsmith/flagsmith> (also the AirPods draw)
 - [ ] Registered on the hackathon page
+- [ ] README opens with the problem, the one-command demo and the architecture diagram
+- [ ] `action.yml` is committed so the GitHub Action can be referenced from another repo
+- [ ] Every Flagsmith call uses a documented endpoint (no private or HTML scraping)
+- [ ] Commit history is inside the event window, or the pre-work is disclosed to the organisers

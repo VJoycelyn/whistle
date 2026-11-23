@@ -306,9 +306,13 @@ def decide(snapshot: ExperimentSnapshot, cfg: Config, max_runtime_hours: float,
 
     if snapshot.srm and snapshot.srm.get("mismatched"):
         snapshot.verdict = Verdict.SRM
+        p_value = snapshot.srm["p_value"]
+        # A chi-square tail can underflow to exactly 0.0; "p < 1e-300" is honest,
+        # "p=0.00e+00" looks like a bug.
+        p_text = "p < 1e-300" if p_value <= 0 else f"p={p_value:.2e}"
         reasons.append(
             "sample ratio mismatch: observed split differs from the configured split "
-            f"(p={snapshot.srm['p_value']:.2e}); do not act on these results"
+            f"({p_text}); do not act on these results"
         )
 
     breached = [g for g in snapshot.guardrails if g.breached]
