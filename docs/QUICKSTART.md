@@ -83,7 +83,7 @@ metric:
   event: checkout_completed
 YAML
 
-./.venv/bin/whistle bootstrap --file exp.yaml
+./.venv/bin/whistle bootstrap --file examples/paypal-button.yaml
 ```
 
 ### 5. Generate real traffic

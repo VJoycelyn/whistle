@@ -71,7 +71,13 @@ That brings up **Flagsmith** (with Experimentation enabled), Postgres, **Whistle
 | Whistle | <http://localhost:8080> | The referee |
 | Shop | <http://localhost:3000> | Records real exposures and conversions; `/simulate?n=400` generates traffic |
 
-Then, with the flag, metric and experiment created (see [docs/QUICKSTART.md](docs/QUICKSTART.md) or let `whistle bootstrap` do it):
+Then create the experiment — either with `whistle bootstrap`, which reproduces Flagsmith's own worked example exactly, or by hand in the dashboard:
+
+```bash
+whistle bootstrap --file examples/paypal-button.yaml   # flag, variation, metric, 10% rollout
+```
+
+`examples/paypal-button.yaml` mirrors [Flagsmith's PayPal walkthrough](https://docs.flagsmith.com/experimentation/example-paypal-button) — same flag name, variation key, metric event and hypothesis — so what you see here matches what the docs describe. Everything else in the flow:
 
 ```bash
 whistle doctor                 # is the API reachable? is a warehouse connected?
@@ -214,6 +220,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the data flow and the reaso
 - Whistle polls. It is not a real-time stream processor, and it should not be your only alerting path for revenue-critical metrics.
 - The SQLite store is single-node by design. Run one Whistle per environment; that is the intended deployment.
 - Guardrail metrics are pushed, not pulled, because Flagsmith's metric API is primary-metric oriented.
+- A 10% rollout means 90% of identities never enter the experiment. Whistle tests the split between *enrolled* variants, not the split across all traffic; it cannot see your total traffic, so an under-enrolling experiment looks healthy rather than thin.
 
 ## Hackathon
 
@@ -222,6 +229,7 @@ Built for [Toggle Wars: The Flagsmith Experimentation Hackathon](https://www.wem
 It is built against Flagsmith's experimentation requirements rather than around them: a connected warehouse (checked by `whistle doctor`), an events-capable SDK (`flagsmith>=6.3.0`), keyed variations, one identity for exposures and conversions, and a results refresh no more often than every five minutes. [COMPLIANCE.md](docs/COMPLIANCE.md) maps every published rule, every Track 03 criterion and every Flagsmith prerequisite to where it is satisfied.
 
 - [Compliance review: rules, Track 03 criteria, Flagsmith prerequisites](docs/COMPLIANCE.md)
+- [What Whistle took from each hackathon resource](docs/RESOURCES.md)
 - [Project proposal](docs/PROPOSAL.md)
 - [Architecture blueprint](docs/DESIGN.md)
 - [Build plan for 26–29 Nov](docs/BUILD_PLAN.md)
