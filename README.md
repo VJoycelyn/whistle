@@ -224,7 +224,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the data flow and the reaso
 
 ## Hackathon
 
-**Submission:** <https://github.com/VJoycelyn/whistle> · [submission checklist](docs/SUBMIT_GUIDE.md)
+**Submission:** <https://github.com/VJoycelyn/whistle> · [submission checklist](docs/SUBMIT_GUIDE.md) · demo video: [`docs/video/whistle-demo.mp4`](docs/video/whistle-demo.mp4) (1:35, narrated)
 
 Built for [Toggle Wars: The Flagsmith Experimentation Hackathon](https://www.wemakedevs.org/hackathons/flagsmith) (26–29 November 2026), **Track 03 — Build on Open Source Flagsmith**. Whistle is designed to be reused: MIT licensed, `docker compose up` on your own Flagsmith, no proprietary pieces.
 

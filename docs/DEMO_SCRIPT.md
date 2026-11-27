@@ -84,3 +84,26 @@ End on the dashboard.
 ## If you only have 60 seconds
 
 Problem (10s) → SRM card (15s) → guardrail card (15s) → ship the winner (15s) → "one command to self-host, MIT" (5s).
+
+---
+
+## Cut 2 (27 Nov 2026) — the submission cut
+
+`docs/video/whistle-demo.mp4`, 1:35, 1280×720, narrated, captioned, −16 LUFS. Built by
+`scripts/record_demo.py` (screen clips) and `scripts/build_video_v2.py` (assembly). Narration
+audio is in `docs/video/v2/`.
+
+| Beat | Narration | On screen |
+| --- | --- | --- |
+| Title, 4 s | — | Whistle / the experiment referee for self-hosted Flagsmith |
+| 1 | "A team ships a new pricing page. Flagsmith says the new layout is 8.6% better, with a 100% chance to win. Whistle says: look at the split first." | Pricing page verdict opens |
+| 2 | "Whistle is a referee for self-hosted Flagsmith. It reads every running experiment through the Management API, checks them in a fixed order, and returns one verdict: ship, wait, or stop." | Dashboard, five experiments |
+| 3 | "Check one. The observed traffic split against the split you configured. Here it is 38/62, and the p-value is below one in ten to the three hundredth. That result isn't weak. It's invalid. The ship button is disabled." | Traffic-split block, disabled ship |
+| 4 | "Check two. Guardrails. Search latency has blown past its budget, so the referee paused the experiment through the API before anyone could read the headline metric." | Guardrail panel, auto-pause |
+| 5 | "And when everything is clean, it ships. The winner goes to 100%, the losers to zero, on the same flag, with an audit entry naming the actor and the reason." | Ship action, audit trail |
+| 6 | "Flagsmith tells you which variation is ahead. Whistle tells you whether you're allowed to believe it. Self-hosted, one command, MIT." | Dashboard, then end card |
+| End card, 6 s | — | github.com/VJoycelyn/whistle · MIT · docker compose up · Track 03 |
+
+The traffic in this cut is simulated, which the hackathon FAQ allows. Before submitting, film a
+20-second opening against a real `docker compose up` instance: Track 03's first criterion is
+self-hosted Flagsmith, and the video is where a judge looks for it.
