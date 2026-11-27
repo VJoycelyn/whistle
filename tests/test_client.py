@@ -95,7 +95,7 @@ def test_promote_variant_sets_winner_to_100_percent():
     allocations = {v["multivariate_feature_option"]: v["percentage_allocation"]
                    for v in captured["body"]["multivariate_feature_state_values"]}
     assert allocations == {7001: 0, 7002: 100}
-    assert captured["body"]["feature_state_value"] == {"type": "string", "string_value": "show-paypal"}
+    assert captured["body"]["feature_state_value"] == {"type": "unicode", "string_value": "show-paypal"}
     assert captured["body"]["enabled"] is True
     assert captured["url"].endswith("/environments/env-key/featurestates/900/")
 

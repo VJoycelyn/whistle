@@ -240,7 +240,7 @@ class FlagsmithClient:
     def create_mv_option(self, project_id: int, feature_id: int, key: str, value: str) -> dict:
         return self.post(
             f"projects/{project_id}/features/{feature_id}/mv-options/",
-            {"type": "string", "string_value": value, "key": key,
+            {"type": "unicode", "string_value": value, "key": key,
              "default_percentage_allocation": 0, "feature": feature_id},
         )
 
@@ -278,7 +278,7 @@ class FlagsmithClient:
 
         payload = {
             "enabled": True,
-            "feature_state_value": {"type": "string", "string_value": variant_value},
+            "feature_state_value": {"type": "unicode", "string_value": variant_value},
             "multivariate_feature_state_values": mv_values,
         }
         updated = self.patch_feature_state(state["id"], payload)
@@ -308,7 +308,7 @@ class FlagsmithClient:
             state["id"],
             {
                 "enabled": True,
-                "feature_state_value": {"type": "string", "string_value": control_value},
+                "feature_state_value": {"type": "unicode", "string_value": control_value},
                 "multivariate_feature_state_values": mv_values,
             },
         ) or {}

@@ -209,7 +209,7 @@ def _experiment(experiment_id: int) -> dict:
         "experiment_rollout": {
             "enabled": True,
             "rollout_percentage": scenario["rollout"],
-            "feature_state_value": {"type": "string", "value": scenario["control"]},
+            "feature_state_value": {"type": "unicode", "value": scenario["control"]},
             "multivariate_feature_state_values": [
                 {"multivariate_feature_option": i + 1, "percentage_allocation": w}
                 for i, w in enumerate(scenario["weights"].values())
@@ -339,7 +339,7 @@ def create_app() -> FastAPI:
                     "enabled": True,
                     "identity": None,
                     "feature_segment": None,
-                    "feature_state_value": {"type": "string", "string_value": "control"},
+                    "feature_state_value": {"type": "unicode", "string_value": "control"},
                     "multivariate_feature_state_values": [
                         {
                             "id": option["id"],
@@ -363,7 +363,7 @@ def create_app() -> FastAPI:
         state = FEATURE_STATES.get(feature_id, {"mv": []})
         rows = [
             {"id": option["id"], "key": option["key"], "string_value": option["value"],
-             "type": "string", "feature": feature_id}
+             "type": "unicode", "feature": feature_id}
             for option in state["mv"]
         ]
         return {"count": len(rows), "next": None, "previous": None, "results": rows}

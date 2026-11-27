@@ -25,6 +25,13 @@ CAPTIONS = [
     "Flagsmith says who is ahead. Whistle says if you may believe it.",
 ]
 
+# The opening two scenes are recorded from a live self-hosted instance
+# (scripts/record_real_instance.py), not from the demo fixtures.
+REAL_CAPTIONS = [
+    "Real self-hosted Flagsmith: containers up, warehouse connected, doctor green",
+    "Live verdict computed from 2,188 exposures on that instance",
+]
+
 
 def run(args: list[str]) -> None:
     subprocess.run(args, check=True)
@@ -89,6 +96,27 @@ def build_scene(index: int, out: Path) -> None:
     ])
 
 
+def build_real(index: int, out: Path) -> None:
+    """Same treatment as build_scene, for the live self-hosted clips."""
+    clip = CLIPS / f"real{index}.webm"
+    audio = VOICE / f"real{index}.wav"
+    cap = caption_filter(REAL_CAPTIONS[index - 1])
+    length = audio_duration(audio) + 1.3
+    run([
+        "ffmpeg", "-y", "-i", str(clip), "-i", str(audio),
+        "-filter_complex",
+        (
+            f"[0:v]tpad=stop_mode=clone:stop_duration=8,fps=30,scale=1280:720,{cap},"
+            "fade=t=in:st=0:d=0.35[v];"
+            "[1:a]adelay=500|500,apad=pad_dur=1.2,volume=1.0[a]"
+        ),
+        "-map", "[v]", "-map", "[a]",
+        "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
+        "-t", f"{length:.2f}", str(out),
+    ])
+
+
 def main() -> None:
     BUILD.mkdir(parents=True, exist_ok=True)
 
@@ -99,6 +127,11 @@ def main() -> None:
     ])
 
     parts = [title]
+    for i in (1, 2):
+        part = BUILD / f"real{i}.mp4"
+        build_real(i, part)
+        parts.append(part)
+        print("built", part, flush=True)
     for i in range(1, 7):
         part = BUILD / f"part{i}.mp4"
         build_scene(i, part)

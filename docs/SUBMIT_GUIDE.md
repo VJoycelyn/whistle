@@ -24,7 +24,7 @@ The one thing worth adding once you have recorded it: the YouTube link at the ve
 
 ## 3. The demo video — needs a decision
 
-`docs/video/whistle-demo.mp4` (1:54, narrated, captioned) is in the repository, but rule 08 asks for a *short demo video*, and a judge is more likely to press play on YouTube than to download an MP4.
+`docs/video/whistle-demo.mp4` (1:55, narrated, captioned, opening recorded from a live self-hosted instance) is in the repository, but rule 08 asks for a *short demo video*, and a judge is more likely to press play on YouTube than to download an MP4.
 
 1. Open <https://youtube.com/upload> and upload `docs/video/whistle-demo.mp4`.
 2. Title: **Whistle — an experiment referee for self-hosted Flagsmith (Toggle Wars, Track 03)**.

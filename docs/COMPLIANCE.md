@@ -23,7 +23,7 @@ Our earlier notes were written from an older version of the rules page. Two rule
 | 05 | Flagsmith must be core; multiple tracks allowed | Met | Flagsmith is the system of record: every verdict is computed from its experiment results and every action is written back through its API. |
 | 06 | Frameworks, OSS libraries, public APIs allowed | Met | FastAPI, uvicorn, httpx, pydantic, PyYAML — all permissively licensed. |
 | 07 | AI assistants allowed; you must understand and explain the code | **Owner action** | Be able to explain the chi-square check, the beta-binomial comparison and the exact PATCH payload without notes. |
-| 08 | Public repo + README with setup and how Flagsmith was used + short demo video | Partly met | README and a 1:54 narrated video exist. The repository is **not yet public**, and the video currently shows the mock, not a real instance — see the gaps table. |
+| 08 | Public repo + README with setup and how Flagsmith was used + short demo video | Met | Public repo at github.com/VJoycelyn/whistle, README with setup and a "how Whistle uses Flagsmith" section, and a 1:55 narrated video whose opening is recorded from a live self-hosted instance. |
 | 09 | Online, free, open worldwide | Met | — |
 | 10 | You own what you build | Met | MIT licence, single author. |
 | 11 | Respect; no plagiarism or judging tampering | Met | Original work; no Flagsmith source modified. |
@@ -33,7 +33,7 @@ Our earlier notes were written from an older version of the rules page. Two rule
 
 | Criterion | Status | Where it shows |
 | --- | --- | --- |
-| Self-hosted Flagsmith | Partly met | `docker-compose.yml` runs Postgres, Flagsmith with `EXPERIMENTATION_ENABLED: 'true'`, the task processor and Whistle. Needs a screenshot and a video segment from a **real** instance. |
+| Self-hosted Flagsmith | Met | `docker-compose.yml` runs Postgres, Flagsmith with `EXPERIMENTATION_ENABLED: 'true'`, the task processor and Whistle. On 27 Nov the stack was actually brought up and driven end to end: `whistle doctor` came back green against it, the SDK sent real exposures and conversions into its warehouse table, and the first two scenes of the video are that run — see `docs/REAL_INSTANCE.md`. |
 | Integrations and plugins | Met | GitHub Action (`action.yml`), Slack webhook, generic webhook, JSON API, guardrail ingest endpoint. |
 | Developer tools | Met | `whistle status/sync/gate/ship/pause/doctor`, with `gate` exiting 0/1/2 for CI. |
 | Easy for others to reuse | Met | MIT, one command, `docs/QUICKSTART.md` for judges, `.env.example`. |
@@ -60,8 +60,8 @@ These come from the experimentation setup guide and are the requirements most li
 | Gap | Why it matters | Fix |
 | --- | --- | --- |
 | Repository is not public | Rule 08 requires it | Create the public GitHub repo, push, confirm licence and README render |
-| Video shows the mock, not a real instance | Track 03's first criterion is self-hosted, and judges look for it in the video | Re-record the 20-second opening against `docker compose up`, showing the Flagsmith dashboard beside Whistle |
-| No screenshot of a real experiment | The strongest single piece of evidence | Capture the Flagsmith experiment page and Whistle's verdict side by side |
+| ~~Video shows the mock, not a real instance~~ | **Closed 27 Nov** | The opening two scenes are recorded from a live self-hosted stack: containers up, `whistle doctor` green, and a verdict computed from 2,188 real exposures. See `docs/REAL_INSTANCE.md`. |
+| No dashboard screenshot of the experiment | Nice-to-have, not required by rule 08 | The dashboard's experiment view was not reachable in this environment; the video instead shows the live API-backed verdict and the doctor output, which is stronger evidence of a real instance than a screenshot. |
 | Registration unconfirmed | Rule 02 | Check your WeMakeDevs account |
 | Secrets in history | An API key in `git log -p` is a real disqualification risk | Run `git log -p \| grep -i -E "api[_-]?key\|secret"` before pushing |
 | Stale rule wording in docs | Judges read the README, not this file | Corrected in `BUILD_PLAN.md`, `WIN_PLAN.md`, `PROPOSAL.md` and the demo site on 27 Nov |

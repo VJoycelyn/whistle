@@ -104,6 +104,22 @@ audio is in `docs/video/v2/`.
 | 6 | "Flagsmith tells you which variation is ahead. Whistle tells you whether you're allowed to believe it. Self-hosted, one command, MIT." | Dashboard, then end card |
 | End card, 6 s | — | github.com/VJoycelyn/whistle · MIT · docker compose up · Track 03 |
 
-The traffic in this cut is simulated, which the hackathon FAQ allows. Before submitting, film a
-20-second opening against a real `docker compose up` instance: Track 03's first criterion is
-self-hosted Flagsmith, and the video is where a judge looks for it.
+The traffic in this cut is simulated, which the hackathon FAQ allows.
+
+## Cut 3 (27 Nov 2026) — the current submission cut
+
+`docs/video/whistle-demo.mp4`, 1:55, 1280×720, narrated, captioned, −16 LUFS. Cut 2 plus two
+new opening scenes recorded from a **live self-hosted Flagsmith** (see
+`docs/REAL_INSTANCE.md`), which closes the "self-hosted" evidence gap.
+
+| Beat | Narration | On screen |
+| --- | --- | --- |
+| Title, 4 s | — | Whistle / the experiment referee for self-hosted Flagsmith |
+| **A** | "Whistle is built for self-hosted Flagsmith. This is a real instance: containers up, a warehouse connected, and the doctor fully green." | `podman ps` output for the three containers, then `whistle doctor` — six green checks |
+| **B** | "Two thousand identities, real exposures, real conversions. One verdict, computed from that instance: ready to ship." | `whistle status` — 2,188 exposures, `show-paypal`, 100% chance |
+| 1–6 | as cut 2 | as cut 2 |
+| End card, 6 s | — | github.com/VJoycelyn/whistle · MIT · docker compose up · Track 03 |
+
+Both new scenes are generated, not hand-captured: `scripts/record_real_instance.py` renders
+the verbatim output of `podman ps`, `whistle doctor` and `whistle status` into a terminal frame
+and records it with Playwright; `scripts/build_video_v2.py` prepends them to the cut.

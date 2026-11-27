@@ -48,7 +48,24 @@ def _to_float(value: Any) -> float | None:
 
 def parse_variants(results: Mapping[str, Any], control: str) -> list[VariantResult]:
     """Extract per-variant numbers from a results payload, defensively."""
+    if isinstance(results, Mapping) and isinstance(results.get("payload"), Mapping):
+        results = results["payload"]
     rows: list[dict] = []
+    # The documented results payload nests per-variant totals under
+    # ``metrics[0].variants``: {"control": {"n": 1103, "sum": 96.0}, ...}
+    metrics = results.get("metrics") if isinstance(results, Mapping) else None
+    if isinstance(metrics, list) and metrics and isinstance(metrics[0], Mapping):
+        block = metrics[0].get("variants")
+        if isinstance(block, Mapping):
+            rows = [
+                {
+                    "variant": name,
+                    "exposures": (values or {}).get("n"),
+                    "conversions": (values or {}).get("sum"),
+                }
+                for name, values in block.items()
+                if isinstance(values, Mapping)
+            ]
     for key in ("variants", "results", "data"):
         value = results.get(key) if isinstance(results, Mapping) else None
         if isinstance(value, list) and value and isinstance(value[0], dict):
@@ -83,8 +100,33 @@ def parse_variants(results: Mapping[str, Any], control: str) -> list[VariantResu
 
 
 def parse_statistics(results: Mapping[str, Any]) -> dict:
+    if isinstance(results, Mapping) and isinstance(results.get("payload"), Mapping):
+        results = results["payload"]
     block = results.get("statistics") if isinstance(results, Mapping) else None
     if not isinstance(block, Mapping):
+        # Documented shape: ``metrics[0].inference`` keyed by variant.
+        metrics = results.get("metrics") if isinstance(results, Mapping) else None
+        if isinstance(metrics, list) and metrics and isinstance(metrics[0], Mapping):
+            inference = metrics[0].get("inference")
+            if isinstance(inference, Mapping) and inference:
+                chance = {
+                    str(name): float(values["chance_to_win"])
+                    for name, values in inference.items()
+                    if isinstance(values, Mapping) and values.get("chance_to_win") is not None
+                }
+                winner = max(chance, key=chance.get) if chance else None
+                lift = None
+                if winner:
+                    lift = _to_float((inference.get(winner) or {}).get("lift"))
+                return {
+                    "chance_to_win": chance,
+                    "winner": winner,
+                    "lift": lift,
+                    "p_value": None,
+                    "significant": bool(winner and chance.get(winner, 0.0) >= 0.95),
+                    "recommendation": "",
+                    "sample_size_warning": None,
+                }
         return {}
     chance = block.get("chance_to_win") or {}
     return {
@@ -106,12 +148,38 @@ def parse_exposures(payload: Any) -> tuple[dict[str, int], list[dict], int]:
     if not isinstance(payload, Mapping):
         return counts, timeline, quarantined
 
+    # The documented endpoint answers {"exposures": {"payload": {...}}}.
+    envelope = payload.get("exposures")
+    if isinstance(envelope, Mapping):
+        payload = envelope.get("payload") if isinstance(envelope.get("payload"), Mapping) else envelope
+    elif isinstance(payload.get("payload"), Mapping):
+        payload = payload["payload"]
+
     quarantined = int(
         payload.get("quarantined")
         or payload.get("excluded")
         or payload.get("quarantined_identities")
+        or payload.get("excluded_identities")
         or 0
     )
+
+    timeseries = payload.get("timeseries")
+    if isinstance(timeseries, Mapping) and isinstance(timeseries.get("points"), list):
+        for point in timeseries["points"]:
+            if not isinstance(point, Mapping):
+                continue
+            bucket = point.get("bucket") or point.get("timestamp") or point.get("date")
+            for field in ("new_identities", "identities", "counts"):
+                block = point.get(field)
+                if not isinstance(block, Mapping):
+                    continue
+                for name, value in block.items():
+                    try:
+                        number = int(value)
+                    except (TypeError, ValueError):
+                        continue
+                    counts[str(name)] = counts.get(str(name), 0) + number
+                    timeline.append({"variant": str(name), "t": bucket, "count": number})
 
     variants = payload.get("variants")
     if isinstance(variants, list):
@@ -405,6 +473,10 @@ def build_snapshot(
     feature_id = feature.get("id") if isinstance(feature, Mapping) else None
     policy = cfg.policy_for(feature_name)
     control = policy.control or "control"
+
+    # The documented endpoint wraps its body: {"results": {"payload": {...}}}.
+    if isinstance(results, Mapping) and isinstance(results.get("results"), Mapping):
+        results = results["results"]
 
     variants = parse_variants(results, control)
     if not variants:

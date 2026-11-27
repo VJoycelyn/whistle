@@ -29,7 +29,10 @@ PRICE = 49.0
 
 # Base conversion rates used by the simulator only. Real shoppers decide for
 # themselves; this is what makes the demo produce a measurable lift.
-SIM_RATES = {"control": 0.049, "show-paypal": 0.061}
+SIM_RATES = {
+    "control": float(os.environ.get("SHOP_CONTROL_RATE", "0.049")),
+    "show-paypal": float(os.environ.get("SHOP_VARIANT_RATE", "0.061")),
+}
 
 _client: Flagsmith | None = None
 
