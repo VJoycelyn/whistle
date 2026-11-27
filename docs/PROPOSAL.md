@@ -6,8 +6,10 @@
 > Flagsmith tells you which variation is ahead. Whistle tells you whether you are
 > allowed to believe it — and then ships the winner for you.
 
-This document is pre-hackathon design work, which rule 04 explicitly allows. The
-implementation is written during the event; see [BUILD_PLAN.md](BUILD_PLAN.md).
+Rule 04 as published on 27 November 2026 allows building with Flagsmith before the
+hackathon, so this design and the code that follows it are both part of the entry. See
+[COMPLIANCE.md](COMPLIANCE.md) for the rule-by-rule status and [BUILD_PLAN.md](BUILD_PLAN.md)
+for what remains.
 
 ---
 

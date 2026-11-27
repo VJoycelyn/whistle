@@ -11,17 +11,17 @@ From <https://www.wemakedevs.org/hackathons/flagsmith/rules>:
 | Rule | What it means for us |
 | --- | --- |
 | 03 — 8:00 AM IST 26 Nov → 8:00 PM IST 29 Nov | 78 hours total. Late submissions are not accepted. |
-| **04 — "The main coding and design work must begin after the hackathon starts. Ideas, notes, sketches and research beforehand are fine."** | The existing `whistle/` code is **pre-work and cannot be submitted as the entry**. It is a blueprint: the in-window build starts from an empty repo on 26 Nov. |
-| 05 — Flagsmith must be core, one track per project | Track 03 only. Flagsmith is the system of record, not a wrapper. |
+| **04 — "You can get a head start: try Flagsmith and start building your idea with it before the hackathon begins. That's allowed. Submit by the deadline like everyone else."** (rule text as published 27 Nov 2026) | The code in this repository is **eligible**. Keep building on it; the deadline is the only constraint. |
+| 05 — Flagsmith must be core; you may enter more than one track | Track 03 is the PS5 path and the primary entry. A second track is optional and judged separately. Flagsmith is the system of record, not a wrapper. |
 | 06 — frameworks and OSS libraries allowed; in-window work is judged | Using FastAPI, uvicorn, httpx is fine. The code written during the window is what counts. |
 | 07 — AI assistants allowed, you must understand and explain the code | Be able to explain every check, every API call and the statistics without notes. |
 | 08 — public repo + README with setup and Flagsmith usage + short demo video | Three artifacts, all required. |
 
-**How to treat this repo.** Read it as a spec: the verdict engine, the API client, the
-statistics and the UI are all designed here. Do not copy files into the submission repo.
-Write the implementation during the window, in your own order, committing as you go. If you
-get stuck, the blueprint is the reference — that is exactly what rule 04 allows ("ideas,
-notes, sketches and research beforehand").
+**How to treat this repo.** It is the working codebase, not just a spec. Rule 04 as published
+on 27 Nov allows building with Flagsmith before the hackathon, so the verdict engine, the API
+client, the statistics and the UI already here are part of the entry. Spend the remaining hours
+on the gaps a judge can see — a real self-hosted instance in the video, a public repository, a
+README that explains how Flagsmith is used — rather than on re-typing what exists.
 
 ## Before 8:00 AM IST on 26 Nov (allowed pre-work)
 
@@ -102,7 +102,7 @@ By the end of Day 1 you must have proof, on screen, that you are building on the
 
 Small commits, present tense, one idea each: `add chi-square split check`,
 `pause experiment on guardrail breach`. Judges and organisers can see timestamps; a clean,
-in-window history is the honest evidence that rule 04 was followed.
+a clean history is what lets a judge see what was built and when.
 
 ## What "good" looks like to a Track 03 judge
 

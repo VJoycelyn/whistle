@@ -219,6 +219,9 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the data flow and the reaso
 
 Built for [Toggle Wars: The Flagsmith Experimentation Hackathon](https://www.wemakedevs.org/hackathons/flagsmith) (26–29 November 2026), **Track 03 — Build on Open Source Flagsmith**. Whistle is designed to be reused: MIT licensed, `docker compose up` on your own Flagsmith, no proprietary pieces.
 
+It is built against Flagsmith's experimentation requirements rather than around them: a connected warehouse (checked by `whistle doctor`), an events-capable SDK (`flagsmith>=6.3.0`), keyed variations, one identity for exposures and conversions, and a results refresh no more often than every five minutes. [COMPLIANCE.md](docs/COMPLIANCE.md) maps every published rule, every Track 03 criterion and every Flagsmith prerequisite to where it is satisfied.
+
+- [Compliance review: rules, Track 03 criteria, Flagsmith prerequisites](docs/COMPLIANCE.md)
 - [Project proposal](docs/PROPOSAL.md)
 - [Architecture blueprint](docs/DESIGN.md)
 - [Build plan for 26–29 Nov](docs/BUILD_PLAN.md)

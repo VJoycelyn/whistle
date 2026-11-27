@@ -14,7 +14,8 @@ Straight from <https://www.wemakedevs.org/hackathons/flagsmith>:
 - **Track 03 looks for:** self-hosted Flagsmith; integrations and plugins; developer tools; easy for others to reuse.
 - **Every track is judged on:** use of Flagsmith (is it core, do flags/experiments do real work); impact (would a team use it); creativity; demo video (problem, what you built, how Flagsmith fits).
 - **Hard requirement:** "Flagsmith has to be a core part of your project." AI tools are allowed, but "you still need to understand and explain what you built."
-- **Rule 04 (the one that decides how we use this repo):** *"The main coding and design work must begin after the hackathon starts. Ideas, notes, sketches and research beforehand are fine."* The code in this repo is therefore **pre-work and cannot be the submission**. It is the blueprint; the entry is written between 26 and 29 Nov. See [BUILD_PLAN.md](BUILD_PLAN.md)."
+- **Rule 04 (revised):** *"You can get a head start: try Flagsmith and start building your idea with it before the hackathon begins. That's allowed. Submit by the deadline like everyone else."* The code in this repo is therefore **eligible**. The earlier wording — main work must begin after the start — is no longer published.
+- **Rule 05 (revised):** *"Flagsmith has to be a core part of your project. You can enter more than one track, and your project is judged in each track you enter."* Track 03 stays the primary entry because it is the only PS5 path; a second track is now an option. See [COMPLIANCE.md](COMPLIANCE.md).
 - **AirPods draw:** star <https://github.com/Flagsmith/flagsmith> — separate from the track prizes, so it costs nothing to enter.
 
 Every one of those is checked against this repo in [SUBMISSION.md](SUBMISSION.md).
