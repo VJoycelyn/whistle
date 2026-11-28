@@ -12,6 +12,31 @@ Flagsmith tells you which variation is ahead. Whistle tells you whether you're a
 
 ---
 
+## Start here
+
+Two commands, no Flagsmith install, no keys:
+
+```bash
+python3 -m venv .venv && ./.venv/bin/pip install -e ".[dev]"
+./.venv/bin/whistle demo          # dashboard on http://localhost:8000
+```
+
+Against your own self-hosted Flagsmith instead:
+
+```bash
+cp .env.example .env              # environment key + management API key
+docker compose up -d --build      # Flagsmith, Postgres, task processor, Whistle, demo shop
+./.venv/bin/whistle doctor        # verifies the API and the warehouse connection
+```
+
+**How Whistle uses Flagsmith.** Flagsmith is the system of record, not a data source bolted on the side:
+
+- It **reads** experiments, results and exposures from the Management API (`/experiments/`, `/experiments/{id}/results/`, `/experiments/{id}/exposures/`) and re-computes the statistics locally rather than trusting a single number.
+- It **writes** back through documented endpoints: pause and complete an experiment, then patch the feature state so the winner gets 100% allocation and the losers 0% — the rollout happens on the same flag, so history is preserved.
+- It **refuses** to act when Flagsmith's own data is not trustworthy — a sample-ratio mismatch or a guardrail breach blocks the rollout, and the audit log records who tried.
+
+Remove Flagsmith and there is no product: the flag is the unit of work, the experiment is the question, and the rollout is the answer.
+
 ## The problem
 
 A/B testing has a quiet failure mode: the maths is right, the data is wrong.

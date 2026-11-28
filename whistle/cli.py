@@ -358,7 +358,7 @@ def build_parser() -> argparse.ArgumentParser:
     watch.add_argument("--interval", type=int, default=60)
     watch.set_defaults(func=cmd_watch)
 
-    ship = sub.add_parser("ship", help="end the experiment and roll the winner out to 100%")
+    ship = sub.add_parser("ship", help="end the experiment and roll the winner out to 100%%")
     ship.add_argument("experiment_id", type=int)
     ship.add_argument("--force", action="store_true", help="ship even if the referee says wait")
     ship.add_argument("--dry-run", action="store_true")
