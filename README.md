@@ -8,6 +8,8 @@ Flagsmith tells you which variation is ahead. Whistle tells you whether you're a
 
 *Demo video: [docs/video/whistle-demo.mp4](docs/video/whistle-demo.mp4) (1:55, narrated, opening recorded from a live self-hosted instance).*
 
+*Release [v1.0.0](https://github.com/VJoycelyn/whistle/releases/tag/v1.0.0) has the video attached, if you would rather watch it than clone.*
+
 ---
 
 ## The problem

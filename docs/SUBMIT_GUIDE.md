@@ -1,46 +1,49 @@
 # Submitting Whistle — the checklist, in order
 
-Everything below is what the organisers ask for, in the order they ask for it. Items marked **done** are already true; the rest are yours to do in a browser.
+Verified 28 November 2026, 15:55 UTC. Deadline: **20:00 IST on 29 November (14:30 UTC)**. Rule 03: late submissions are not accepted, so aim to submit by **18:00 IST (12:30 UTC)** — two hours of slack.
 
-## 1. The repository — done
+## 1. Repository — done
 
-**<https://github.com/VJoycelyn/whistle>** is public, default branch `main`, MIT licence visible, 8 commits, topics set (`flagsmith`, `experimentation`, `ab-testing`, `developer-tools`, `self-hosted`).
+**<https://github.com/VJoycelyn/whistle>** is public, default branch `main`, MIT licence, topics set (`flagsmith`, `experimentation`, `ab-testing`, `developer-tools`, `self-hosted`). 11 commits, 5 of them inside the hacking window. Working tree clean. 55 tests pass.
 
-Verified at the time of writing: no `.env` tracked, no API keys in the working tree or the history, README served at `raw.githubusercontent.com` with HTTP 200.
+Release **v1.0.0** exists with the demo video attached, so a judge can watch it without cloning: <https://github.com/VJoycelyn/whistle/releases/tag/v1.0.0>
 
-If you change anything locally, publish it with:
+Rule 04 is satisfied honestly: the repo was started before the window, and the work inside the window is visible in `git log --since="2026-11-26T02:30:00Z"`.
 
-```bash
-cd /home/ubuntu/whistle.repo
-git add -A && git commit -m "what changed"
-git push github main
-```
+## 2. README — done
 
-## 2. The README — done, one thing to add at the end
+Rule 08 asks for setup steps **and** how Flagsmith was used. Both are present: `## Try it in one command`, `## Self-hosted, with a real experiment`, `## What it actually checks`, and the endpoint-level detail in `## How it's built`. `docs/QUICKSTART.md` is a three-minute path for a judge, linked from the README.
 
-Rule 08 asks for setup steps **and** how Flagsmith was used. Both are present: `## Try it in one command`, `## Self-hosted, with a real experiment`, and the endpoint-level detail in `## How it's built`.
+One line still to add: the YouTube URL, at the very top, once the video is uploaded.
 
-The one thing worth adding once you have recorded it: the YouTube link at the very top, above the fold, so a judge sees the video before they see anything else.
+## 3. Demo video — the only real gap left
 
-## 3. The demo video — needs a decision
+`docs/video/whistle-demo.mp4` is 1:55, 1280×720, narrated, captioned, −16 LUFS. The first two scenes are recorded from a genuine self-hosted Flagsmith (podman: Postgres, API, frontend, nginx proxy) showing `podman ps`, `whistle doctor` and `whistle status` against 2,188 real exposures.
 
-`docs/video/whistle-demo.mp4` (1:55, narrated, captioned, opening recorded from a live self-hosted instance) is in the repository, but rule 08 asks for a *short demo video*, and a judge is more likely to press play on YouTube than to download an MP4.
+It is in the repo and attached to the release, but rule 08 says "a short demo video", and judges press play on YouTube rather than downloading an MP4. Upload it:
 
-1. Open <https://youtube.com/upload> and upload `docs/video/whistle-demo.mp4`.
-2. Title: **Whistle — an experiment referee for self-hosted Flagsmith (Toggle Wars, Track 03)**.
-3. Description: one paragraph on the problem, one on what Whistle does, one naming Flagsmith and Track 03, then the repo link.
-4. Visibility: **Public**, not Unlisted. Unlisted links sometimes fail the organiser's check.
-5. Paste the URL into the top of `README.md` and push.
+1. <https://youtube.com/upload> → select `docs/video/whistle-demo.mp4`.
+2. Title: **Whistle — an experiment referee for self-hosted Flagsmith (Toggle Wars, Track 03)**
+3. Description:
 
-**The gap worth fixing first:** the current cut shows the mock, not a real instance. Track 03's first criterion is self-hosted Flagsmith, and the video is where judges look for it. A 20-second opening shot of `docker compose up` and the Flagsmith dashboard beside Whistle would do more for your score than any remaining feature.
+   > Self-hosted Flagsmith tells you which experiment variation is ahead. It does not tell you whether the split is valid, whether a guardrail metric broke, or how long until the result means anything — and rolling the winner out is a manual step. Whistle is the referee: it checks the split with a chi-square test, computes win probability and required sample size, watches guardrail metrics, and when the verdict is ready_to_ship it patches the flag so the winner gets 100% and the losers 0%, through the Flagsmith API.
+   >
+   > Built on a real self-hosted Flagsmith instance (Docker Compose: Flagsmith, Postgres, task processor, demo storefront). 55 tests, MIT.
+   >
+   > Repo: https://github.com/VJoycelyn/whistle
+   > Release with the video attached: https://github.com/VJoycelyn/whistle/releases/tag/v1.0.0
+   > Toggle Wars — The Flagsmith Experimentation Hackathon, Track 03.
 
-## 4. Registration — check it
+4. Visibility: **Public**. Unlisted links sometimes fail the organiser's check.
+5. Paste the URL at the top of `README.md` and push.
 
-Rule 02: register on the hackathon page with a WeMakeDevs account, and every team member must register. If you have not clicked **Register now** on <https://www.wemakedevs.org/hackathons/flagsmith>, do that before anything else — an unregistered team cannot submit.
+## 4. Registration — check it now
 
-## 5. Submit — before 20:00 IST on 29 November
+Rule 02: register on the hackathon page with a WeMakeDevs account. If you have not clicked **Register now** on <https://www.wemakedevs.org/hackathons/flagsmith>, nothing else matters — an unregistered team cannot submit. A team of one is allowed (rule 01: teams of 1 to 4).
 
-On the same hackathon page, the submission form asks for the three artifacts rule 08 names:
+## 5. Submit — before 12:30 UTC on 29 November
+
+The submission form on the hackathon page asks for the artifacts rule 08 names. Paste exactly:
 
 | Field | What to paste |
 | --- | --- |
@@ -49,17 +52,30 @@ On the same hackathon page, the submission form asks for the three artifacts rul
 | Demo video | the YouTube URL from step 3 |
 | Track | **Track 03 — Build on Open Source Flagsmith** |
 
-Screenshot the confirmation page. Rule 03 says late submissions are not accepted, so aim for **18:00 IST on 29 November**, two hours early.
+Screenshot the confirmation page. If the form asks for a description, use the first paragraph of the video description above.
 
-## 6. Optional: a second track
+## 6. Second track — optional, and only after step 5
 
-Rule 05 now allows entering more than one track, and each is judged separately. Track 02 (AI agents, $1,000) is the only plausible second entry, because Whistle's CLI already exposes the JSON a tool needs — but a half-built agent will not beat a finished referee, and the PS5 only comes from Track 03. Only do this if the video and the real-instance screenshot are both finished.
+Rule 05 allows entering more than one track and judges you separately in each. Track 02 (AI agents, $1,000 cash) is the only plausible second entry, because Whistle already exposes JSON through its CLI and HTTP API. But a half-built agent will not beat a finished referee, and the PS5 only comes from Track 03. Do not start it before the submission in step 5 is confirmed.
 
-## What is left, in priority order
+## 7. What the judges are scoring, and where to find it
 
-1. A public YouTube video, re-recorded against a real self-hosted instance.
-2. A screenshot of the Flagsmith experiment page beside Whistle's verdict, pasted into the README.
-3. Confirmation that your registration exists.
-4. The submission itself, two hours before the deadline.
+Scorecard (same for every track): use of Flagsmith, impact, creativity, demo video.
 
-Nothing else on the list changes the outcome.
+| Criterion | Evidence a judge can reach in under three minutes |
+| --- | --- |
+| Use of Flagsmith | `whistle doctor` and `whistle status` in the video's first 25 seconds, against a live instance; `whistle/flagsmith_api.py` shows the real endpoints used |
+| Impact | `## The problem` in the README — the three failure modes Whistle refuses to ship on |
+| Creativity | The verdict function: a tool that can say *do not trust this*, and that stops to ask a human before shipping |
+| Demo video | Three verdicts on one screen — broken split, guardrail breach, genuine winner shipped |
+
+Track 03 criteria: self-hosted Flagsmith (Docker Compose + `docs/REAL_INSTANCE.md`), integrations and plugins (`action.yml`, Slack and generic webhooks, JSON API), developer tools (seven CLI commands, YAML policy, mock Flagsmith), easy for others to reuse (MIT, one-command demo, 55 tests, quickstart for judges).
+
+## Priority order for the remaining time
+
+1. **Register** if you have not. Ten minutes, and it gates everything.
+2. **Upload the video as Public** and put the URL at the top of the README. Twenty minutes.
+3. **Submit the form** with the four fields above, then screenshot the confirmation. Ten minutes.
+4. Only then: polish. The repo does not need another feature; it needs to be submitted.
+
+Nothing else on this list changes the outcome.
