@@ -123,3 +123,32 @@ new opening scenes recorded from a **live self-hosted Flagsmith** (see
 Both new scenes are generated, not hand-captured: `scripts/record_real_instance.py` renders
 the verbatim output of `podman ps`, `whistle doctor` and `whistle status` into a terminal frame
 and records it with Playwright; `scripts/build_video_v2.py` prepends them to the cut.
+
+## Cut 4 (28 Nov 2026) — the upload master
+
+`docs/video/whistle-demo.mp4`, 2:05, 1280×720, narrated, captioned, −16.4 LUFS, faststart.
+Built by `scripts/build_video_v3.py`. Same clips and narration as cut 3, with two additions
+aimed at the judging criteria:
+
+- A **"How Whistle uses Flagsmith"** card (1:48) before the end card, stating the four verbs —
+  reads via the Management API, writes exposures and conversions, acts on kill switches and
+  rollouts, refuses a split that fails chi-square. The narration only implies this, and "use of
+  Flagsmith" is the first scored criterion.
+- The end card now carries the live demo URL alongside the repo.
+
+Thumbnail: `docs/video/thumbs/whistle-thumbnail.jpg`. Upload copy, chapters, tags and the exact
+submission-form values are in `docs/video/YOUTUBE.md`.
+
+| Timestamp | Beat |
+| --- | --- |
+| 0:00 | Title |
+| 0:04 | Real self-hosted instance: containers, warehouse, doctor green |
+| 0:14 | Live verdict from 2,188 exposures |
+| 0:24 | Problem: a 100% winner on a 38/62 split |
+| 0:36 | What Whistle is |
+| 0:53 | Check one: the traffic split |
+| 1:10 | Check two: guardrails |
+| 1:23 | Shipping the winner |
+| 1:36 | Why it matters |
+| 1:48 | How it uses Flagsmith |
+| 1:58 | End card |
