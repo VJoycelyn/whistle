@@ -43,12 +43,22 @@ A/B testing has a quiet failure mode: the maths is right, the data is wrong.
 
 You launch a variant, watch the win probability climb, and roll it out. Then the metric doesn't move. Somewhere in the run, one of these happened:
 
-- **The split broke.** A bucketing bug sent 62% of traffic to the treatment instead of 50%. Every confidence interval after that is fiction, but the dashboard still shows a 99% winner.
+- **The split broke.** A bucketing bug sent 62% of traffic to the treatment instead of 50%. Every confidence interval after that is fiction, even though the win probability still reads 99%. Flagsmith's results page does raise a sample-ratio warning here — the gap is that a warning on a page nobody has open is not enforcement.
 - **A guardrail was ignored.** Checkout completion went up 12% — and so did payment errors. The primary metric was never the whole story.
 - **Someone peeked.** The experiment was called early because it looked good on Tuesday, which is exactly when false positives look best.
 - **Nobody shipped it.** The experiment reached 99% confidence, sat there for three weeks, and quietly decayed into a permanently-running flag.
 
 Whistle is a self-hosted service that sits next to your Flagsmith instance and does the boring, disciplined parts: it checks that the traffic split is real, watches guardrail metrics, estimates how long a decision will take, and rolls the winner out to 100% on the same flag — with a human gate and an audit trail.
+
+### What this adds to the Flagsmith results page
+
+Flagsmith's own results page already warns about a sample-ratio mismatch, and that warning is the right first line of defence. Whistle is not a replacement for it. It is the enforcement layer around it:
+
+- **Continuous** — it polls every running experiment in every environment on a schedule, so an experiment nobody opened this week still gets checked.
+- **Quantitative** — it reports the chi-square p-value, the observed against the configured split, credible intervals and hours-to-decision, so a verdict can be argued with rather than taken on trust.
+- **Enforcing** — it refuses to ship, pauses an experiment through the API when a guardrail breaches, and fails a deploy through `whistle gate` (exit 1). A banner asks; Whistle blocks.
+- **Auditable** — every action and every refusal is recorded with the actor and the reason.
+- **Guardrails** — Flagsmith's results are primary-metric oriented; Whistle compares secondary metrics against their budgets and pauses before more traffic lands.
 
 ```
 Flagsmith  →  your app  →  exposures + conversions
@@ -258,6 +268,7 @@ Built for [Toggle Wars: The Flagsmith Experimentation Hackathon](https://www.wem
 It is built against Flagsmith's experimentation requirements rather than around them: a connected warehouse (checked by `whistle doctor`), an events-capable SDK (`flagsmith>=6.3.0`), keyed variations, one identity for exposures and conversions, and a results refresh no more often than every five minutes. [COMPLIANCE.md](docs/COMPLIANCE.md) maps every published rule, every Track 03 criterion and every Flagsmith prerequisite to where it is satisfied.
 
 - [Compliance review: rules, Track 03 criteria, Flagsmith prerequisites](docs/COMPLIANCE.md)
+- [Provenance and originality: authorship, third-party code, prior art](docs/ORIGINALITY.md)
 - [What Whistle took from each hackathon resource](docs/RESOURCES.md)
 - [Project proposal](docs/PROPOSAL.md)
 - [Architecture blueprint](docs/DESIGN.md)
