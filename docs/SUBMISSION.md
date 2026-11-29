@@ -7,8 +7,8 @@ Copy-paste material for the Toggle Wars submission form.
 - **Project name:** Whistle
 - **Tagline:** The experiment referee for self-hosted Flagsmith.
 - **Track:** 03 — Build on Open Source Flagsmith (PS5 + GTA 6 bundle)
-- **Repo:** https://github.com/&lt;you&gt;/whistle
-- **Demo video:** &lt;YouTube/Vimeo link&gt; — recorded cut in `docs/video/whistle-demo.mp4` (2:30), script in [DEMO_SCRIPT.md](DEMO_SCRIPT.md)
+- **Repo:** https://github.com/VJoycelyn/whistle
+- **Demo video:** https://youtu.be/IOFax_V2uJw — recorded cut in `docs/video/whistle-demo.mp4` (2:30), script in [DEMO_SCRIPT.md](DEMO_SCRIPT.md)
 - **Live demo:** `whistle demo` — runs offline, no keys, no Docker
 - **License:** MIT
 

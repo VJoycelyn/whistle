@@ -24,7 +24,7 @@ rules changed.
 | 05 | Flagsmith core; **one** track | Met | Flagsmith is the system of record: verdicts are computed from its experiment results and every action is written back through its API. Track 03 only. |
 | 06 | Frameworks, OSS libraries, public APIs allowed | Met | FastAPI, uvicorn, httpx, pydantic, PyYAML — permissively licensed. |
 | 07 | AI assistants allowed; you must understand and explain the code | **Owner action** | Be able to explain the chi-square check, the beta-binomial comparison and the PATCH payload without notes. The narration and README both describe them in plain language, so rehearse from those. |
-| 08 | Public repo + README with setup steps and how Flagsmith was used + short demo video of the working project | **Met** | Public repo, README opening with `## Start here` (two-command setup, then "How Whistle uses Flagsmith"), and a 2:30 1080p narrated video. A clean clone was installed and run on 28 Nov: install OK, dashboard HTTP 200, 69 tests pass. |
+| 08 | Public repo + README with setup steps and how Flagsmith was used + short demo video of the working project | **Met** | Public repo, README opening with `## Start here` (two-command setup, then "How Whistle uses Flagsmith"), and a 2:30 1080p narrated video, public at https://youtu.be/IOFax_V2uJw. A clean clone was installed and run on 28 Nov: install OK, dashboard HTTP 200, 69 tests pass. |
 | 09 | Online, free, open worldwide | Met | — |
 | 10 | You own what you build | Met | MIT, single author. |
 | 11 | Respect; no plagiarism or judging tampering | Met | Original work; no Flagsmith source modified. |
