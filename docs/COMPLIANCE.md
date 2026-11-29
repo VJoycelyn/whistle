@@ -24,7 +24,7 @@ rules changed.
 | 05 | Flagsmith core; **one** track | Met | Flagsmith is the system of record: verdicts are computed from its experiment results and every action is written back through its API. Track 03 only. |
 | 06 | Frameworks, OSS libraries, public APIs allowed | Met | FastAPI, uvicorn, httpx, pydantic, PyYAML — permissively licensed. |
 | 07 | AI assistants allowed; you must understand and explain the code | **Owner action** | Be able to explain the chi-square check, the beta-binomial comparison and the PATCH payload without notes. The narration and README both describe them in plain language, so rehearse from those. |
-| 08 | Public repo + README with setup steps and how Flagsmith was used + short demo video of the working project | **Met** | Public repo, README opening with `## Start here` (two-command setup, then "How Whistle uses Flagsmith"), and a 1:54 1080p narrated video. A clean clone was installed and run on 28 Nov: install OK, dashboard HTTP 200, 69 tests pass. |
+| 08 | Public repo + README with setup steps and how Flagsmith was used + short demo video of the working project | **Met** | Public repo, README opening with `## Start here` (two-command setup, then "How Whistle uses Flagsmith"), and a 1:56 1080p narrated video. A clean clone was installed and run on 28 Nov: install OK, dashboard HTTP 200, 69 tests pass. |
 | 09 | Online, free, open worldwide | Met | — |
 | 10 | You own what you build | Met | MIT, single author. |
 | 11 | Respect; no plagiarism or judging tampering | Met | Original work; no Flagsmith source modified. |
@@ -52,7 +52,7 @@ The page lists four criteria for every project, whatever the track.
 | **Use of Flagsmith** | Reads experiments, results and exposures over the Management API; writes exposures and conversions per identity so conversion rate is computed, not assumed; acts on kill switches and rollout percentages with a recorded reason; refuses to ship a split that fails chi-square. Remove Flagsmith and there is no product. The video states these four verbs on a card at 1:41. |
 | **Impact** | Sample-ratio mismatch is the failure that quietly invalidates A/B results. Flagsmith's results page already raises a warning for it, and that is the right first line of defence — Whistle is the enforcement layer around that warning: it polls every experiment continuously rather than only the page someone has open, reports the p-value and hours-to-decision instead of a banner, blocks the rollout and fails a deploy (`whistle gate`), pauses on guardrail breach through the API, and records who did what. It ships as a CLI and a GitHub Action, so it fits where teams already work. |
 | **Creativity** | Everyone builds experiments. This is a referee *for* experiments — a statistical auditor that can veto a rollout, which is the inverse of the usual demo. |
-| **Demo video** | 1:54, 1080p, narrated and captioned. Opens on a real self-hosted instance (containers, warehouse, doctor), then the problem with the number visible on screen, the two checks, the rollout, and the Flagsmith usage card. |
+| **Demo video** | 1:56, 1080p, narrated and captioned. Opens on a real self-hosted instance (containers, warehouse, doctor), then the problem with the number visible on screen, the two checks, the rollout, and the Flagsmith usage card. |
 
 ## Flagsmith's own prerequisites
 

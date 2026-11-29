@@ -1,7 +1,7 @@
 # Upload kit — Whistle demo video
 
 Everything below is ready to paste. The master is `docs/video/whistle-demo.mp4`
-(1:54, 1920×1080, H.264 High, AAC 192 kbps, −16.3 LUFS, faststart), the thumbnail is
+(1:56, 1920×1080, H.264 High, AAC 192 kbps, −16.1 LUFS, faststart), the thumbnail is
 `docs/video/thumbs/whistle-thumbnail.jpg` (1280×720).
 
 ## 1. Upload settings
@@ -60,14 +60,14 @@ MIT licensed. Track 03, Toggle Wars (WeMakeDevs x Flagsmith), 26-29 November 202
 Chapters
 0:00 Whistle
 0:04 A real self-hosted instance
-0:15 A live verdict from 2,188 exposures
+0:14 A live verdict from 2,188 exposures
 0:25 The problem: a 100% winner on a 38/62 split
 0:36 What Whistle is
-0:50 Check one: the traffic split
-1:05 Check two: guardrails
-1:17 Shipping the winner
-1:28 Why it matters
-1:38 How it uses Flagsmith
+0:49 Check one: the traffic split
+1:07 Check two: guardrails
+1:18 Shipping the winner
+1:30 Why it matters
+1:40 How it uses Flagsmith
 ```
 
 ## 4. Tags
