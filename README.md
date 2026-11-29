@@ -4,9 +4,9 @@
 
 Flagsmith tells you which variation is ahead. Whistle tells you whether you're allowed to believe it — and then ships the winner for you.
 
-![Whistle dashboard](docs/screenshots/dashboard.png)
+[![Watch the 2:30 demo — a 100% winner on a 38/62 split](docs/video/thumbs/whistle-thumbnail.jpg)](https://youtu.be/17T6SpjF_2A)
 
-**[Watch the 2:30 demo](https://youtu.be/17T6SpjF_2A)** — 1080p, narrated, captioned. It opens on a real self-hosted instance: three containers up, a warehouse connected, and six green doctor checks, then shows a 100% winner being refused because the split was 38/62.
+*The demo runs 2:30 at 1080p, narrated and captioned.* It opens on a real self-hosted instance: three containers up, a warehouse connected, and six green doctor checks, then shows a 100% winner being refused because the split was 38/62.
 *Same file in the repo: [docs/video/whistle-demo.mp4](docs/video/whistle-demo.mp4).*
 
 *Release [v1.0.0](https://github.com/VJoycelyn/whistle/releases/tag/v1.0.0) has the video attached, if you would rather watch it than clone.*
