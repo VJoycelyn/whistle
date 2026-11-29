@@ -127,8 +127,22 @@ and records it with Playwright; `scripts/build_video_v2.py` prepends them to the
 ## Cut 6 (29 Nov 2026) — the 1080p upload master
 
 `docs/video/whistle-demo.mp4`, 2:30, **1920×1080**, narrated, captioned, −15.8 LUFS, faststart.
-Built by `scripts/build_video_v6.py` from clips re-captured at native 1080p
+Built by `scripts/build_video_v7.py` from clips re-captured at native 1080p
 (`docs/video/clips_hd/`) and the narration in `docs/video/v5/`.
+
+Cut 7 fixes two places where the picture did not say what the voice said.
+
+- **Two captions had never been drawn at all.** ffmpeg's `drawtext` reads `%` as the start of an
+  expansion, and escaping it as `\%` logs "Stray % near ..." and then renders *nothing* — not a
+  broken caption, no caption. "A 100% winner sitting on a 38/62 split" and "Winner to 100%, losers
+  to 0, same flag" had therefore been missing since the 720p cut, which is precisely backwards:
+  those are the two lines a muted viewer most needs. Captions are now rendered to a PNG with
+  Pillow and overlaid, so no caption depends on ffmpeg's escaping rules.
+- **The ship click came eleven seconds after the word "ships".** In the shipping scene the click
+  lands 9.5 s into the recording, but the narration reaches "it ships" about two seconds in, so
+  the picture pressed the button long after the sentence. `SEEKS[5] = 7.5` starts that clip later
+  so the click, the `ship - done` toast and the dimmed button all fall under "the winner goes to a
+  hundred percent".
 
 The narration is the author's own voice, not a synthetic one. It arrives as a single two-minute
 take — "Hi.", the eight passages, "Thank you." — so `scripts/slice_narration.py` cuts it at the
