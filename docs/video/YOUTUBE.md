@@ -35,8 +35,8 @@ in the dashboard catches it. Whistle is a self-hosted referee that does.
 
 What it does, in a fixed order, for every running experiment:
 1. Reads the experiment through the Flagsmith Management API.
-2. Runs a chi-square test of the observed split against the split you configured. Fails -> do not trust.
-3. Checks guardrail metrics against their budgets. Breach -> pauses the experiment through the API.
+2. Runs a chi-square test of the observed split against the split you configured. If it fails, do not trust the result.
+3. Checks guardrail metrics against their budgets. A breach pauses the experiment through the API.
 4. Only if both pass does it call the winner, and it still waits for a human to press Ship.
 5. Shipping sets the winning variation to 100% and the losers to 0 on the same flag, and writes an
    audit entry naming the actor and the reason.
