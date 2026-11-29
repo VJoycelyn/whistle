@@ -9,6 +9,7 @@ Usage: python scripts/record_demo.py [base_url]
 
 from __future__ import annotations
 
+import os
 import sys
 import time
 from pathlib import Path
@@ -16,7 +17,11 @@ from pathlib import Path
 from playwright.sync_api import Page, sync_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8000"
-OUT = Path("docs/video/clips")
+OUT = Path(os.environ.get("WHISTLE_CLIP_OUT", "docs/video/clips"))
+SCALE = int(os.environ.get("WHISTLE_CLIP_SCALE", "1"))
+VIEW = os.environ.get("WHISTLE_CLIP_VIEW", "1280x720")
+VW, VH = (int(x) for x in VIEW.split("x"))
+ZOOM = os.environ.get("WHISTLE_CLIP_ZOOM", "1")
 
 CURSOR_JS = """
 (() => {
@@ -130,13 +135,18 @@ def main() -> None:
         browser = p.chromium.launch()
         for name, fn in SCENES:
             ctx = browser.new_context(
-                viewport={"width": 1280, "height": 720},
+                viewport={"width": VW, "height": VH},
                 record_video_dir=str(OUT),
-                record_video_size={"width": 1280, "height": 720},
-                device_scale_factor=1,
+                record_video_size={"width": VW * SCALE, "height": VH * SCALE},
+                device_scale_factor=SCALE,
             )
             ctx.add_init_script(CURSOR_JS)
             page = ctx.new_page()
+            if ZOOM != "1":
+                page.add_init_script(
+                    "document.addEventListener('DOMContentLoaded',()=>{"
+                    f"document.documentElement.style.zoom='{ZOOM}';}});"
+                )
             fn(page)
             path = page.video.path()
             ctx.close()

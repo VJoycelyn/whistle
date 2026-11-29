@@ -16,12 +16,17 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import sys
 from pathlib import Path
 
 from playwright.sync_api import Page, sync_playwright
 
-OUT = Path("docs/video/clips")
+OUT = Path(os.environ.get("WHISTLE_CLIP_OUT", "docs/video/clips"))
+SCALE = int(os.environ.get("WHISTLE_CLIP_SCALE", "1"))
+VIEW = os.environ.get("WHISTLE_CLIP_VIEW", "1280x720")
+VW, VH = (int(x) for x in VIEW.split("x"))
+ZOOM = os.environ.get("WHISTLE_CLIP_ZOOM", "1")
 OUT.mkdir(parents=True, exist_ok=True)
 
 PAGE = """<!doctype html>
@@ -139,12 +144,15 @@ def main() -> None:
         browser = p.chromium.launch(args=["--no-sandbox"])
         for name, title, lines in scenes:
             ctx = browser.new_context(
-                viewport={"width": 1280, "height": 720},
+                viewport={"width": VW, "height": VH},
                 record_video_dir=str(OUT),
-                record_video_size={"width": 1280, "height": 720},
+                record_video_size={"width": VW * SCALE, "height": VH * SCALE},
+                device_scale_factor=SCALE,
             )
             page: Page = ctx.new_page()
             page.set_content(PAGE.format(title=esc(title), lines=json.dumps(lines)))
+            if ZOOM != "1":
+                page.evaluate(f"document.documentElement.style.zoom='{ZOOM}'")
             page.wait_for_timeout(16000)
             video = page.video
             ctx.close()

@@ -6,7 +6,7 @@ Flagsmith tells you which variation is ahead. Whistle tells you whether you're a
 
 ![Whistle dashboard](docs/screenshots/dashboard.png)
 
-*Demo video: [docs/video/whistle-demo.mp4](docs/video/whistle-demo.mp4) (1:57, narrated, opening recorded from a live self-hosted instance).*
+*Demo video: [docs/video/whistle-demo.mp4](docs/video/whistle-demo.mp4) (1:54, 1080p, narrated, opening recorded from a live self-hosted instance).*
 
 *Release [v1.0.0](https://github.com/VJoycelyn/whistle/releases/tag/v1.0.0) has the video attached, if you would rather watch it than clone.*
 
@@ -261,7 +261,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the data flow and the reaso
 
 ## Hackathon
 
-**Submission:** <https://github.com/VJoycelyn/whistle> · [submission checklist](docs/SUBMIT_GUIDE.md) · demo video: [`docs/video/whistle-demo.mp4`](docs/video/whistle-demo.mp4) (1:57, narrated)
+**Submission:** <https://github.com/VJoycelyn/whistle> · [submission checklist](docs/SUBMIT_GUIDE.md) · demo video: [`docs/video/whistle-demo.mp4`](docs/video/whistle-demo.mp4) (1:54, 1080p, narrated)
 
 Built for [Toggle Wars: The Flagsmith Experimentation Hackathon](https://www.wemakedevs.org/hackathons/flagsmith) (26–29 November 2026), **Track 03 — Build on Open Source Flagsmith**. Whistle is designed to be reused: MIT licensed, `docker compose up` on your own Flagsmith, no proprietary pieces.
 

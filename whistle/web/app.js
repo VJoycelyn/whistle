@@ -321,10 +321,22 @@
         : "";
 
       const winner = experiment.winner;
+      // A blocking verdict removes the rollout from the UI entirely: no force path
+      // from the dashboard, only the CLI's explicit --force. A warning is not a gate,
+      // so the button is not merely styled differently — it is disabled.
+      const blocked = ["srm", "guardrail_breach", "shipped", "stopped"].includes(experiment.verdict);
+      const blockReason = {
+        srm: "Blocked: the observed split does not match the configured split, so the results are invalid.",
+        guardrail_breach: "Blocked: a guardrail metric is over budget.",
+        shipped: "Blocked: this experiment has already been shipped.",
+        stopped: "Blocked: this experiment is stopped.",
+      }[experiment.verdict] || "Blocked by the referee.";
       const shipButton = winner && winner !== experiment.control
-        ? `<button class="btn ${experiment.verdict === "ready_to_ship" ? "btn-good" : "btn-ghost"}"
-             data-modal-act="ship" data-id="${experiment.experiment_id}" data-force="${experiment.verdict === "ready_to_ship" ? "0" : "1"}">
-             Ship ${esc(winner)} to 100%</button>`
+        ? blocked
+          ? `<button class="btn btn-ghost" disabled title="${esc(blockReason)}">Ship ${esc(winner)} to 100%</button>`
+          : `<button class="btn ${experiment.verdict === "ready_to_ship" ? "btn-good" : "btn-ghost"}"
+               data-modal-act="ship" data-id="${experiment.experiment_id}" data-force="${experiment.verdict === "ready_to_ship" ? "0" : "1"}">
+               Ship ${esc(winner)} to 100%</button>`
         : "";
 
       $("#modal-body").innerHTML = `

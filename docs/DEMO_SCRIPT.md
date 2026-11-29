@@ -124,37 +124,40 @@ Both new scenes are generated, not hand-captured: `scripts/record_real_instance.
 the verbatim output of `podman ps`, `whistle doctor` and `whistle status` into a terminal frame
 and records it with Playwright; `scripts/build_video_v2.py` prepends them to the cut.
 
-## Cut 5 (28 Nov 2026) — the upload master
+## Cut 6 (29 Nov 2026) — the 1080p upload master
 
-`docs/video/whistle-demo.mp4`, 1:57, 1280×720, narrated, captioned, −16.2 LUFS, faststart.
-Built by `scripts/build_video_v3.py` from the clips in `docs/video/clips/` and the narration in
-`docs/video/v3/`.
+`docs/video/whistle-demo.mp4`, 1:54, **1920×1080**, narrated, captioned, −16.3 LUFS, faststart.
+Built by `scripts/build_video_v4.py` from clips re-captured at native 1080p
+(`docs/video/clips_hd/`) and the narration in `docs/video/v3/`.
 
-Three changes from cut 3, all aimed at the scorecard:
+Why a new cut: the 720p master was sharp enough for a laptop but soft on a television or a
+projector, and the question was whether it would "show clearly on YouTube". Upscaling 720p would
+only have blurred the text, so the clips were re-captured properly: a 1920×1080 viewport with the
+page zoomed 1.5×, which keeps the original 1280×720 layout while rasterising it natively at 1080p.
+(Recording at 2× device scale and a 2560×1440 video size does not work — Playwright pads the page
+into the corner instead of scaling it.)
 
-- A **"How Whistle uses Flagsmith"** card before the end card, stating the four verbs — reads via
-  the Management API, writes exposures and conversions, acts on kill switches and rollouts, refuses
-  a split that fails chi-square. The narration only implied this, and *use of Flagsmith* is the
-  first scored criterion.
-- The end card carries the live demo URL alongside the repo and the track.
-- **Narration re-recorded in one consistent voice, with the numbers corrected.** The previous take
-  said the new layout was "8.6% better" while the card on screen shows 12.20% for control against
-  14.41% for the variant. The spoken numbers now match the pixels, which matters because the whole
-  pitch is "check the numbers". Verified by transcribing the rendered audio.
+Two content fixes in this cut:
 
-Thumbnail: `docs/video/thumbs/whistle-thumbnail.jpg`. Upload copy, chapters, tags and the exact
-submission-form values are in `docs/video/YOUTUBE.md`.
+- **The narration no longer quotes per-variant conversion rates.** The demo's traffic keeps
+  simulating, so a spoken "14.4% against 12.2%" drifts out of date within minutes. The line now
+  says the layout is ahead with a 100% chance to win, which stays true; the 38/62 split and the
+  p-value are stable and still spoken.
+- **The ship button is now genuinely disabled** for `srm` and `guardrail_breach` verdicts. The
+  narration said "the ship button is disabled" while the UI offered a force-ship. Rather than
+  weaken the line, the dashboard was changed to match it: blocking verdicts remove the rollout
+  from the UI, with the reason in the tooltip, and `--force` remains a CLI-only escape hatch.
 
 | Timestamp | Beat | On screen |
 | --- | --- | --- |
 | 0:00 | Title | Whistle / the experiment referee for self-hosted Flagsmith |
 | 0:04 | Real self-hosted instance | `podman ps` for the three containers, then `whistle doctor`, six green checks |
 | 0:15 | Live verdict from that instance | `whistle status` — 2,188 exposures, `show-paypal`, 100% chance |
-| 0:25 | The problem | Pricing page card: 12.20% control against 14.41%, on a 38/62 split |
-| 0:39 | What Whistle is | Dashboard, five experiments, four KPI cards |
-| 0:53 | Check one: the traffic split | Chi-square block, p below 1e-300, ship button disabled |
-| 1:08 | Check two: guardrails | Guardrail panel, experiment paused through the API |
-| 1:20 | Shipping the winner | Winner to 100%, losers to 0, audit entry |
-| 1:31 | Why it matters | Dashboard, then the closing line |
-| 1:41 | How it uses Flagsmith | Reads / writes / acts / refuses card |
-| 1:50 | End card | Repo, live demo URL, MIT, Track 03 |
+| 0:25 | The problem | Pricing page card: a 100% winner on a 38/62 split |
+| 0:36 | What Whistle is | Dashboard, five experiments, four KPI cards |
+| 0:50 | Check one: the traffic split | Chi-square block, p below 1e-270, ship button disabled |
+| 1:05 | Check two: guardrails | Guardrail panel, experiment paused through the API |
+| 1:17 | Shipping the winner | Winner to 100%, losers to 0, audit entry |
+| 1:28 | Why it matters | Dashboard, then the closing line |
+| 1:38 | How it uses Flagsmith | Reads / writes / acts / refuses card |
+| 1:47 | End card | Repo, live demo URL, MIT, Track 03 |
