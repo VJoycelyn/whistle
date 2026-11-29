@@ -1,0 +1,22 @@
+{
+  "duration": 16.85,
+  "language": "eng",
+  "segments": [
+    {
+      "start": 0.78,
+      "end": 3.28,
+      "text": "A team ships a new pricing page."
+    },
+    {
+      "start": 3.28,
+      "end": 12.9,
+      "text": "Flag Smith says the new layout is ahead with a hundred percent chance to win."
+    },
+    {
+      "start": 12.9,
+      "end": 16.6,
+      "text": "Whistler says, \"Look at the split first.\""
+    }
+  ],
+  "full_text": "A team ships a new pricing page. Flag Smith says the new layout is ahead with a hundred percent chance to win. Whistler says, \"Look at the split first.\""
+}

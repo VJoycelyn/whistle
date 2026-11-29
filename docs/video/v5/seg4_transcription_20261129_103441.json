@@ -1,0 +1,22 @@
+{
+  "duration": 14.52,
+  "language": "eng",
+  "segments": [
+    {
+      "start": 0.72,
+      "end": 2.74,
+      "text": "Check two, guardrails."
+    },
+    {
+      "start": 2.74,
+      "end": 12.84,
+      "text": "Search latency has blown past its budget, so the referee paused the experiment through the API before anyone"
+    },
+    {
+      "start": 12.84,
+      "end": 14.46,
+      "text": "could read the headline metric"
+    }
+  ],
+  "full_text": "Check two, guardrails. Search latency has blown past its budget, so the referee paused the experiment through the API before anyone could read the headline metric"
+}

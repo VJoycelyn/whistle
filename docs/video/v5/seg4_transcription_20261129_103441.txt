@@ -1,0 +1,3 @@
+[00:00.7 - 00:02.7] Check two, guardrails.
+[00:02.7 - 00:12.8] Search latency has blown past its budget, so the referee paused the experiment through the API before anyone
+[00:12.8 - 00:14.5] could read the headline metric
