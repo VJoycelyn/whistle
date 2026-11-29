@@ -1,0 +1,3 @@
+[00:00.3 - 00:02.0] The team ships a new pricing page.
+[00:02.0 - 00:08.0] Flagsmith says the new layout is eight point six percent better with a hundred percent chance to win.
+[00:08.0 - 00:10.9] Whistle says, "Look at the split first."

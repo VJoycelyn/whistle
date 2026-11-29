@@ -1,0 +1,22 @@
+{
+  "duration": 13.08,
+  "language": "eng",
+  "segments": [
+    {
+      "start": 0.32,
+      "end": 2.2,
+      "text": "A team ships a new pricing page."
+    },
+    {
+      "start": 2.2,
+      "end": 10.42,
+      "text": "Flagsmith says the new layout converts at fourteen point four percent against twelve point two for control with one hundred percent chance to win."
+    },
+    {
+      "start": 10.42,
+      "end": 12.84,
+      "text": "Whistle says, \"Look at the split first.\""
+    }
+  ],
+  "full_text": "A team ships a new pricing page. Flagsmith says the new layout converts at fourteen point four percent against twelve point two for control with one hundred percent chance to win. Whistle says, \"Look at the split first.\""
+}

@@ -1,0 +1,22 @@
+{
+  "duration": 11.2,
+  "language": "eng",
+  "segments": [
+    {
+      "start": 0.28,
+      "end": 2,
+      "text": "The team ships a new pricing page."
+    },
+    {
+      "start": 2,
+      "end": 8,
+      "text": "Flagsmith says the new layout is eight point six percent better with a hundred percent chance to win."
+    },
+    {
+      "start": 8,
+      "end": 10.86,
+      "text": "Whistle says, \"Look at the split first.\""
+    }
+  ],
+  "full_text": "The team ships a new pricing page. Flagsmith says the new layout is eight point six percent better with a hundred percent chance to win. Whistle says, \"Look at the split first.\""
+}

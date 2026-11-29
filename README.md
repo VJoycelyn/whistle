@@ -6,7 +6,7 @@ Flagsmith tells you which variation is ahead. Whistle tells you whether you're a
 
 ![Whistle dashboard](docs/screenshots/dashboard.png)
 
-*Demo video: [docs/video/whistle-demo.mp4](docs/video/whistle-demo.mp4) (1:55, narrated, opening recorded from a live self-hosted instance).*
+*Demo video: [docs/video/whistle-demo.mp4](docs/video/whistle-demo.mp4) (1:57, narrated, opening recorded from a live self-hosted instance).*
 
 *Release [v1.0.0](https://github.com/VJoycelyn/whistle/releases/tag/v1.0.0) has the video attached, if you would rather watch it than clone.*
 
@@ -66,7 +66,7 @@ Flagsmith  →  your app  →  exposures + conversions
 No Flagsmith install, no keys, no Docker:
 
 ```bash
-git clone https://github.com/<you>/whistle && cd whistle
+git clone https://github.com/VJoycelyn/whistle && cd whistle
 python3 -m venv .venv && ./.venv/bin/pip install -e ".[dev]"
 ./.venv/bin/whistle demo
 ```
@@ -236,7 +236,7 @@ for the action, the webhooks and the JSON API.
 
 - **Python 3.10+**, FastAPI, SQLite, no build step for the frontend (hand-written HTML/CSS/JS).
 - **Statistics in the standard library** — chi-square survival function, inverse normal, beta-binomial sampling — so the tool has no scientific Python dependency and the maths is testable in isolation.
-- **55 tests**, including the exact payload shapes Flagsmith documents (`tests/test_client.py` pins them with `httpx.MockTransport`).
+- **69 tests**, including the exact payload shapes Flagsmith documents (`tests/test_client.py` pins them with `httpx.MockTransport`).
 - **Fail-soft**: a Flagsmith outage, a rate-limited refresh or a missing guardrail never takes the service down; the last good snapshot stays visible with a `stale` marker.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the data flow and the reasoning behind each check.
@@ -251,7 +251,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the data flow and the reaso
 
 ## Hackathon
 
-**Submission:** <https://github.com/VJoycelyn/whistle> · [submission checklist](docs/SUBMIT_GUIDE.md) · demo video: [`docs/video/whistle-demo.mp4`](docs/video/whistle-demo.mp4) (1:55, narrated)
+**Submission:** <https://github.com/VJoycelyn/whistle> · [submission checklist](docs/SUBMIT_GUIDE.md) · demo video: [`docs/video/whistle-demo.mp4`](docs/video/whistle-demo.mp4) (1:57, narrated)
 
 Built for [Toggle Wars: The Flagsmith Experimentation Hackathon](https://www.wemakedevs.org/hackathons/flagsmith) (26–29 November 2026), **Track 03 — Build on Open Source Flagsmith**. Whistle is designed to be reused: MIT licensed, `docker compose up` on your own Flagsmith, no proprietary pieces.
 

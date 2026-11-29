@@ -1,0 +1,3 @@
+[00:00.3 - 00:02.2] A team ships a new pricing page.
+[00:02.2 - 00:10.4] Flagsmith says the new layout converts at fourteen point four percent against twelve point two for control with one hundred percent chance to win.
+[00:10.4 - 00:12.8] Whistle says, "Look at the split first."

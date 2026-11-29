@@ -1,12 +1,15 @@
 """Final upload master: title, live-instance proof, six scenes, usage card, end card.
 
-Cut 4. Same clips and narration as build_video_v2.py, with two changes:
+Cut 5. Same clips as build_video_v2.py, with three changes:
 
 1. A "how it uses Flagsmith" card before the end card. The judges' first
    criterion is use of Flagsmith, and the narration only implies it, so the
    card states the four verbs plainly. Silent, like the title and end cards.
 2. The end card carries the repo, the live demo site and the track, so a judge
    who pauses at the end has everything in one frame.
+3. Narration re-recorded as one consistent voice (docs/video/v3) because the
+   previous take said the layout was "8.6% better" while the card on screen
+   shows 12.20% against 14.41%. The spoken numbers now match the pixels.
 
 Usage: python scripts/build_video_v3.py
 """
@@ -18,8 +21,8 @@ from pathlib import Path
 
 VIDEO = Path("docs/video")
 CLIPS = VIDEO / "clips"
-VOICE = VIDEO / "v2"
-BUILD = VIDEO / "build_v3"
+VOICE = VIDEO / "v3"
+BUILD = VIDEO / "build_v4"
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 FONT_REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 BG = "0x080d18"

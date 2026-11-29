@@ -124,31 +124,37 @@ Both new scenes are generated, not hand-captured: `scripts/record_real_instance.
 the verbatim output of `podman ps`, `whistle doctor` and `whistle status` into a terminal frame
 and records it with Playwright; `scripts/build_video_v2.py` prepends them to the cut.
 
-## Cut 4 (28 Nov 2026) — the upload master
+## Cut 5 (28 Nov 2026) — the upload master
 
-`docs/video/whistle-demo.mp4`, 2:05, 1280×720, narrated, captioned, −16.4 LUFS, faststart.
-Built by `scripts/build_video_v3.py`. Same clips and narration as cut 3, with two additions
-aimed at the judging criteria:
+`docs/video/whistle-demo.mp4`, 1:57, 1280×720, narrated, captioned, −16.2 LUFS, faststart.
+Built by `scripts/build_video_v3.py` from the clips in `docs/video/clips/` and the narration in
+`docs/video/v3/`.
 
-- A **"How Whistle uses Flagsmith"** card (1:48) before the end card, stating the four verbs —
-  reads via the Management API, writes exposures and conversions, acts on kill switches and
-  rollouts, refuses a split that fails chi-square. The narration only implies this, and "use of
-  Flagsmith" is the first scored criterion.
-- The end card now carries the live demo URL alongside the repo.
+Three changes from cut 3, all aimed at the scorecard:
+
+- A **"How Whistle uses Flagsmith"** card before the end card, stating the four verbs — reads via
+  the Management API, writes exposures and conversions, acts on kill switches and rollouts, refuses
+  a split that fails chi-square. The narration only implied this, and *use of Flagsmith* is the
+  first scored criterion.
+- The end card carries the live demo URL alongside the repo and the track.
+- **Narration re-recorded in one consistent voice, with the numbers corrected.** The previous take
+  said the new layout was "8.6% better" while the card on screen shows 12.20% for control against
+  14.41% for the variant. The spoken numbers now match the pixels, which matters because the whole
+  pitch is "check the numbers". Verified by transcribing the rendered audio.
 
 Thumbnail: `docs/video/thumbs/whistle-thumbnail.jpg`. Upload copy, chapters, tags and the exact
 submission-form values are in `docs/video/YOUTUBE.md`.
 
-| Timestamp | Beat |
-| --- | --- |
-| 0:00 | Title |
-| 0:04 | Real self-hosted instance: containers, warehouse, doctor green |
-| 0:14 | Live verdict from 2,188 exposures |
-| 0:24 | Problem: a 100% winner on a 38/62 split |
-| 0:36 | What Whistle is |
-| 0:53 | Check one: the traffic split |
-| 1:10 | Check two: guardrails |
-| 1:23 | Shipping the winner |
-| 1:36 | Why it matters |
-| 1:48 | How it uses Flagsmith |
-| 1:58 | End card |
+| Timestamp | Beat | On screen |
+| --- | --- | --- |
+| 0:00 | Title | Whistle / the experiment referee for self-hosted Flagsmith |
+| 0:04 | Real self-hosted instance | `podman ps` for the three containers, then `whistle doctor`, six green checks |
+| 0:15 | Live verdict from that instance | `whistle status` — 2,188 exposures, `show-paypal`, 100% chance |
+| 0:25 | The problem | Pricing page card: 12.20% control against 14.41%, on a 38/62 split |
+| 0:39 | What Whistle is | Dashboard, five experiments, four KPI cards |
+| 0:53 | Check one: the traffic split | Chi-square block, p below 1e-300, ship button disabled |
+| 1:08 | Check two: guardrails | Guardrail panel, experiment paused through the API |
+| 1:20 | Shipping the winner | Winner to 100%, losers to 0, audit entry |
+| 1:31 | Why it matters | Dashboard, then the closing line |
+| 1:41 | How it uses Flagsmith | Reads / writes / acts / refuses card |
+| 1:50 | End card | Repo, live demo URL, MIT, Track 03 |
