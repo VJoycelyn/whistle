@@ -9,7 +9,7 @@ Copy-paste material for the Toggle Wars submission form.
 - **Track:** 03 — Build on Open Source Flagsmith (PS5 + GTA 6 bundle)
 - **Repo:** https://github.com/VJoycelyn/whistle
 - **Demo video:** https://youtu.be/17T6SpjF_2A — recorded cut in `docs/video/whistle-demo.mp4` (2:30), script in [DEMO_SCRIPT.md](DEMO_SCRIPT.md)
-- **Live demo:** `whistle demo` — runs offline, no keys, no Docker
+- **Live demo:** https://whistle-mwlkf4ok.manus.space/play — the referee as something you can operate: drag the delivered split, press Ship, watch it refuse and log why. Offline equivalent, no keys, no Docker: `whistle demo`
 - **License:** MIT
 
 ## Short description (50 words)

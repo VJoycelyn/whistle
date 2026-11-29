@@ -10,6 +10,7 @@ Flagsmith tells you which variation is ahead. Whistle tells you whether you're a
 *Same file in the repo: [docs/video/whistle-demo.mp4](docs/video/whistle-demo.mp4).*
 
 *Release [v1.0.0](https://github.com/VJoycelyn/whistle/releases/tag/v1.0.0) has the video attached, if you would rather watch it than clone.*
+**Try it in the browser:** [whistle-mwlkf4ok.manus.space/play](https://whistle-mwlkf4ok.manus.space/play) — drag the delivered split away from the configured one and press Ship. It refuses, and writes down why.
 
 ---
 
