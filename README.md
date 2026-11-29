@@ -6,7 +6,7 @@ Flagsmith tells you which variation is ahead. Whistle tells you whether you're a
 
 ![Whistle dashboard](docs/screenshots/dashboard.png)
 
-**[Watch the 2:30 demo](https://youtu.be/IOFax_V2uJw)** — 1080p, narrated, captioned. It opens on a real self-hosted instance: three containers up, a warehouse connected, and six green doctor checks, then shows a 100% winner being refused because the split was 38/62.
+**[Watch the 2:30 demo](https://youtu.be/17T6SpjF_2A)** — 1080p, narrated, captioned. It opens on a real self-hosted instance: three containers up, a warehouse connected, and six green doctor checks, then shows a 100% winner being refused because the split was 38/62.
 *Same file in the repo: [docs/video/whistle-demo.mp4](docs/video/whistle-demo.mp4).*
 
 *Release [v1.0.0](https://github.com/VJoycelyn/whistle/releases/tag/v1.0.0) has the video attached, if you would rather watch it than clone.*

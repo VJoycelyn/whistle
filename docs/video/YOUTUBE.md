@@ -50,7 +50,7 @@ traffic used for the later scenes is simulated, which the hackathon FAQ allows.
 Repo: https://github.com/VJoycelyn/whistle
 Live demo: https://whistle-mwlkf4ok.manus.space
 Release: https://github.com/VJoycelyn/whistle/releases/tag/v1.0.0
-Published: https://youtu.be/IOFax_V2uJw
+Published: https://youtu.be/17T6SpjF_2A
 Self-host: docker compose up -d --build && whistle doctor
 
 MIT licensed. Track 03, Toggle Wars (WeMakeDevs x Flagsmith), 26-29 November 2026.
