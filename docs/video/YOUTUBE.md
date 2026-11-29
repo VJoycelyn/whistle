@@ -41,10 +41,7 @@ What it does, in a fixed order, for every running experiment:
 5. Shipping sets the winning variation to 100% and the losers to 0 on the same flag, and writes an
    audit entry naming the actor and the reason.
 
-How it uses Flagsmith: reads flags, segments and experiment configuration over the Management API;
-writes exposure and conversion events per identity so conversion rate is computed rather than assumed;
-acts on kill switches and rollout percentages with a recorded reason; and refuses to ship a split that
-fails the chi-square test.
+How it uses Flagsmith: reads experiments, results and exposures over the Management API and recomputes the statistics locally instead of trusting a single number; writes back through documented endpoints, pausing or completing an experiment and patching the feature state so the winner gets 100% and the losers 0 on the same flag; acts on kill switches and rollout percentages with a recorded reason; and refuses to ship a split that fails the chi-square test.
 
 Recorded against a real self-hosted instance: three containers up, Postgres warehouse connected,
 six green doctor checks, 2,188 exposures, and a verdict computed from that instance. The demo shop

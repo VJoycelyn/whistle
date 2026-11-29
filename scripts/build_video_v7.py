@@ -57,8 +57,8 @@ REAL_CAPTIONS = [
 ]
 
 USAGE = [
-    ("READS", "every running experiment through the Management API"),
-    ("WRITES", "exposures and conversions, per identity, per environment"),
+    ("READS", "experiments, results and exposures, then recomputes the statistics"),
+    ("WRITES", "pause, complete and the rollout itself, through documented endpoints"),
     ("ACTS", "kill switches and rollout percentages, with a reason"),
     ("REFUSES", "to ship a split that fails the chi-square test"),
 ]
