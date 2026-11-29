@@ -27,7 +27,7 @@ Whistle sits next to a self-hosted Flagsmith instance and does the disciplined p
 - **Guardrails:** error, latency and revenue metrics compared against control; a breach pauses the experiment through the Flagsmith API and pages a human.
 - **Rollout:** when the verdict is `ready_to_ship`, Whistle ends the experiment and patches the flag so the winner has 100% allocation and the losers 0% — same flag, preserved history, every action audited.
 
-It ships as a Docker Compose stack with Flagsmith, Postgres and a demo storefront that runs a genuine experiment, plus a `whistle demo` mode that runs entirely offline with a mock Flagsmith for evaluation. Python, FastAPI, SQLite, 55 tests, MIT.
+It ships as a Docker Compose stack with Flagsmith, Postgres and a demo storefront that runs a genuine experiment, plus a `whistle demo` mode that runs entirely offline with a mock Flagsmith for evaluation. Python, FastAPI, SQLite, 69 tests, MIT.
 
 ## Track 03 requirements, checked against the official page
 
@@ -38,7 +38,7 @@ The track description on the hackathon page lists four things. Each one has a co
 | **Self-hosted Flagsmith** | `docker-compose.yml` runs Flagsmith, Postgres, the task processor, Whistle and a demo shop; `EXPERIMENTATION_ENABLED: 'true'` | `docker compose up -d --build`, then <http://localhost:8000> |
 | **Integrations and plugins** | GitHub Action (`action.yml`), Slack webhook, generic webhook, JSON API, guardrail ingest endpoint | [INTEGRATIONS.md](INTEGRATIONS.md) |
 | **Developer tools** | `whistle` CLI (`gate`, `sync`, `ship`, `pause`, `guardrail`, `bootstrap`, `doctor`), YAML policy file, mock Flagsmith for integration tests | `whistle --help` |
-| **Easy for others to reuse** | MIT license, one-command offline demo, no proprietary pieces, 55 tests, CI on 3.10 and 3.12, docs written for a stranger | `pip install -e . && whistle demo` |
+| **Easy for others to reuse** | MIT license, one-command offline demo, no proprietary pieces, 69 tests, CI on 3.10 and 3.12, docs written for a stranger | `pip install -e . && whistle demo` |
 
 ## Scorecard mapping
 

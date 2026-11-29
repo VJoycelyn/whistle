@@ -4,7 +4,7 @@ Verified 28 November 2026, 15:55 UTC. Deadline: **20:00 IST on 29 November (14:3
 
 ## 1. Repository — done
 
-**<https://github.com/VJoycelyn/whistle>** is public, default branch `main`, MIT licence, topics set (`flagsmith`, `experimentation`, `ab-testing`, `developer-tools`, `self-hosted`). 11 commits, 5 of them inside the hacking window. Working tree clean. 55 tests pass.
+**<https://github.com/VJoycelyn/whistle>** is public, default branch `main`, MIT licence, topics set (`flagsmith`, `experimentation`, `ab-testing`, `developer-tools`, `self-hosted`). 26 commits, 20 of them inside the hacking window. Working tree clean. 69 tests pass.
 
 Release **v1.0.0** exists with the demo video attached, so a judge can watch it without cloning: <https://github.com/VJoycelyn/whistle/releases/tag/v1.0.0>
 
@@ -28,7 +28,7 @@ It is in the repo and attached to the release, but rule 08 says "a short demo vi
 
    > Self-hosted Flagsmith tells you which experiment variation is ahead. It does not tell you whether the split is valid, whether a guardrail metric broke, or how long until the result means anything — and rolling the winner out is a manual step. Whistle is the referee: it checks the split with a chi-square test, computes win probability and required sample size, watches guardrail metrics, and when the verdict is ready_to_ship it patches the flag so the winner gets 100% and the losers 0%, through the Flagsmith API.
    >
-   > Built on a real self-hosted Flagsmith instance (Docker Compose: Flagsmith, Postgres, task processor, demo storefront). 55 tests, MIT.
+   > Built on a real self-hosted Flagsmith instance (Docker Compose: Flagsmith, Postgres, task processor, demo storefront). 69 tests, MIT.
    >
    > Repo: https://github.com/VJoycelyn/whistle
    > Release with the video attached: https://github.com/VJoycelyn/whistle/releases/tag/v1.0.0
@@ -69,7 +69,7 @@ Scorecard (same for every track): use of Flagsmith, impact, creativity, demo vid
 | Creativity | The verdict function: a tool that can say *do not trust this*, and that stops to ask a human before shipping |
 | Demo video | Three verdicts on one screen — broken split, guardrail breach, genuine winner shipped |
 
-Track 03 criteria: self-hosted Flagsmith (Docker Compose + `docs/REAL_INSTANCE.md`), integrations and plugins (`action.yml`, Slack and generic webhooks, JSON API), developer tools (seven CLI commands, YAML policy, mock Flagsmith), easy for others to reuse (MIT, one-command demo, 55 tests, quickstart for judges).
+Track 03 criteria: self-hosted Flagsmith (Docker Compose + `docs/REAL_INSTANCE.md`), integrations and plugins (`action.yml`, Slack and generic webhooks, JSON API), developer tools (seven CLI commands, YAML policy, mock Flagsmith), easy for others to reuse (MIT, one-command demo, 69 tests, quickstart for judges).
 
 ## Priority order for the remaining time
 
